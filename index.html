@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>马尔代夫选岛 · 36 个度假岛可搜索筛选</title>
+<script>
+var AGENCY_CONFIG = {
+ brand: "",
+ logo: "", // 可选：内嵌 data:image/png、jpeg、webp 或 gif 的 base64 图片
+ phone: "", // 可选：国际格式电话号码
+ whatsapp: "", // 可选：国际区号及号码，仅数字
+ formEndpoint: "", // 可选：HTTPS 接收端，支持 CORS 并返回 JSON {ok:true}
+ currency: "CNY", // CNY 或 USD
+ symbols: {CNY:"\u00a5", USD:"\u0024"},
+ usdRate: null, // 可选：1 USD 对应多少 CNY
+ tax: {greenUSD:12, greenEffective:"2025-01-01", tgstRate:0.17, tgstEffective:"2025-07-01"},
+ priceNote: "价格为参考区间，下单前请以代理／官网书面报价为准",
+ renovationNote: "已于 2026 年 11 月完成翻新重开"
+};
+</script>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#1a2e2e;--muted:#5c6f6e;--line:#ddd6c4;--teal:#0e7c7b;--teal-d:#095e5d;--sand:#e9dfc8;--gold:#b98a2f;--chip:#eef3f0;--tier1:#2e7d5b;--tier2:#0e7c7b;--tier3:#7a5a1f;--tier4:#5b2a4a}
+@media(prefers-color-scheme:dark){:root{--bg:#121a1a;--card:#1c2726;--ink:#eef2ec;--muted:#a8bab5;--line:#33403e;--chip:#243231;--sand:#2a332a}}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--teal)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#0b656a,#0e353a)}
+.hero > svg.hero-photo{width:100%;height:300px;display:block}
+.hero-text{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(6,30,30,.82));color:#fff;padding:56px 20px 18px}
+.hero-text h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:.02em}
+.hero-text p{margin:6px 0 0;opacity:.92;font-size:14px;max-width:720px}
+.header-brand{font-size:13px;letter-spacing:.09em;font-weight:700;margin-bottom:8px}.agency-logo{max-width:140px;max-height:54px;object-fit:contain;margin-bottom:8px;display:block}.agency-logo[hidden]{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+.meta{font-size:12px;color:var(--muted);margin:12px 0 0}
+.toolbar{position:static;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.search{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:var(--card);color:var(--ink)}
+.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media(min-width:760px){.toolbar{position:sticky;top:0;z-index:20}.filters{grid-template-columns:repeat(3,1fr)}.hero > svg.hero-photo{height:340px}.hero-text h1{font-size:38px}}
+@media(min-width:1020px){.filters{grid-template-columns:repeat(6,1fr)}}
+label.f{font-size:12px;color:var(--muted);display:block}
+select{width:100%;margin-top:3px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--chip);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
+.count{font-weight:700;font-size:17px}.count b{color:var(--teal);font-size:22px}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:260px}
+.card h3{margin:0;font-size:19px;line-height:1.3}.en{font-size:12px;color:var(--muted);font-weight:400}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;color:#fff;font-weight:700}
+.t1{background:var(--tier1)}.t2{background:var(--tier2)}.t3{background:var(--tier3)}.t4{background:var(--tier4)}
+.price{font-size:20px;font-weight:800;color:var(--teal-d)}@media(prefers-color-scheme:dark){.price{color:#7fd1cf}}
+.price small{font-size:12px;font-weight:400;color:var(--muted)}
+.kv{font-size:13px;color:var(--muted)}.kv b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:11px;background:var(--chip);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+.detailBtn{margin-top:auto;background:var(--teal);color:#fff;border:0;padding:11px;border-radius:10px;font-size:15px;cursor:pointer;width:100%}
+.klookBtn{display:block;text-align:center;border:1px solid var(--teal);color:var(--teal-d);background:transparent;padding:8px 12px;border-radius:10px;font-size:13.5px;text-decoration:none}
+@media(prefers-color-scheme:dark){.klookBtn{color:#7fd1cf}}
+.klook-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.klook-links .klookBtn{display:inline-block}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:36px 20px;text-align:center;background:var(--card)}
+.sections{display:grid;gap:14px;margin-top:36px}@media(min-width:860px){.sections{grid-template-columns:1fr 1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.box h2{font-size:17px;margin:0 0 8px}.box p,.box li{font-size:13.5px;color:var(--muted)}
+footer{font-size:12px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
+@media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:20px}}
+.sheet h2{margin:4px 0 2px;font-size:24px}
+.dgrid{display:grid;gap:10px;margin-top:14px}@media(min-width:640px){.dgrid{grid-template-columns:1fr 1fr}}
+.ditem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.ditem h4{margin:0 0 4px;font-size:13px;color:var(--teal)}.ditem p{margin:0;font-size:14px}
+.close{float:right}
+
+.lead-block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:22px}
+.lead-block h3{margin:0 0 4px;font-size:19px}.lead-block p{margin:4px 0 12px;font-size:13px;color:var(--muted)}
+.lead-form{display:grid;gap:10px}.lead-fields{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.lead-fields{grid-template-columns:1fr 1fr}}
+.lead-form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
+.lead-form input:not([type=hidden]),.lead-form textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.lead-form textarea{resize:vertical;min-height:76px}.lead-submit{background:var(--teal);border:0;border-radius:10px;padding:11px 14px;color:white;font-size:15px;font-weight:700;cursor:pointer}
+.lead-submit:disabled{opacity:.55;cursor:wait}.lead-error{color:#a52e35!important;font-weight:600}.lead-success{border:1px solid var(--teal);padding:14px;border-radius:10px;font-weight:600}.lead-demo{background:var(--chip);border:1px solid var(--line);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--muted);margin:0 0 10px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.lang-switch{position:absolute;top:14px;right:16px;z-index:5;display:flex;gap:6px}
+.lang-btn{border:1.5px solid rgba(255,255,255,.75);background:rgba(6,30,30,.45);color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.lang-btn.on{background:#fff;color:#0b4a4a;border-color:#fff}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="hero-photo" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="马尔代夫环礁、沙滩及水屋插画" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sea" x2="1" y2="1"><stop stop-color="#064969"/><stop offset=".55" stop-color="#25bdbb"/><stop offset="1" stop-color="#087b9a"/></linearGradient><radialGradient id="lagoon"><stop stop-color="#b6f3dc"/><stop offset=".8" stop-color="#56d8ce"/><stop offset="1" stop-color="#24a5af" stop-opacity="0"/></radialGradient><pattern id="ripples" width="80" height="36" patternUnits="userSpaceOnUse"><path d="M0 18 Q20 8 40 18 T80 18" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></pattern><g id="villa"><rect x="-18" y="-12" width="36" height="30" rx="2" fill="#b88b60"/><path d="M-22 -10 L0 -29 L22 -10 L0 7Z" fill="#714b38"/><path d="M0 -29V7" stroke="#e5bd87"/><rect x="-10" y="9" width="20" height="7" fill="#76d5dc"/></g><g id="palm"><path d="M0 18 Q-3 2 3 -12" stroke="#795b36" stroke-width="4" fill="none"/><path d="M3 -12 Q-22 -28 -28 -9 Q-9 -18 3 -12 Q-6 -40 12 -34 Q5 -24 3 -12 Q29 -33 31 -12 Q18 -22 3 -12 Q25 -8 20 7 Q12 -5 3 -12" fill="#236f52"/></g></defs><rect width="1200" height="340" fill="url(#sea)"/><ellipse cx="825" cy="140" rx="420" ry="210" fill="url(#lagoon)"/><rect width="1200" height="340" fill="url(#ripples)"/><path d="M770 -30 Q620 12 633 83 Q648 142 770 151 Q903 164 978 104 Q1034 56 1002 -30Z" fill="#fff5d8"/><path d="M788 -25 Q664 15 680 71 Q690 114 791 121 Q898 127 947 78 Q982 42 955 -25Z" fill="#4b9c68"/><g><use href="#palm" x="720" y="52"/><use href="#palm" x="785" y="82"/><use href="#palm" x="853" y="35"/><use href="#palm" x="913" y="75"/></g><path d="M827 145 Q820 197 912 227 T1090 290" fill="none" stroke="#ead4ab" stroke-width="10"/><g><use href="#villa" x="840" y="185"/><use href="#villa" x="900" y="205"/><use href="#villa" x="956" y="224"/><use href="#villa" x="1015" y="244"/><use href="#villa" x="1070" y="267"/></g></svg>
+<div class="lang-switch" role="group" aria-label="Language / 语言"><button type="button" class="lang-btn on" id="langZh">中文</button><button type="button" class="lang-btn" id="langEn">EN</button></div>
+<div class="hero-text"><img id="agencyLogo" class="agency-logo" hidden alt=""><div class="header-brand" id="headerBrand"></div><h1 id="heroH1">马尔代夫选岛</h1><p id="heroP">36 个度假岛 · 按每晚 2 人价分 4 档 · 搜名字、筛预算 / 浮潜 / 交通 / 标签 / 餐型，点开看每个岛的优势、交通、饮食与真实评分。</p></div>
+</header>
+<div class="wrap">
+<p class="meta"><span id="metaText">资料统一参考日期：2026-11-06（非逐岛价格核实日期） · 评分来自 Booking.com / Google / TripAdvisor 等公开来源并注明出处</span> · <span id="metaPriceNote"></span> · <span id="metaCurrencyNote"></span></p>
+<div class="toolbar" role="search">
+<label class="f"><span id="lblCurrency">显示币种</span><select id="currencySelect"><option value="CNY">CNY 人民币</option><option value="USD">USD 美元</option></select></label>
+<p id="currencyWarning" class="meta" role="status" hidden></p>
+<input id="q" class="search" type="search" placeholder="搜岛名：试试 库拉玛蒂 / Kuramathi / 班多斯 / 蜜月 / 鲸鲨…" aria-label="搜索岛屿">
+<div class="filters">
+<label class="f"><span id="lblTier">预算档次</span><select id="fTier"><option value="">全部档次</option><option value="1">入门</option><option value="2">中档</option><option value="3">高端</option><option value="4">奢华</option></select></label>
+<label class="f"><span id="lblSnorkel">浮潜</span><select id="fSnorkel"><option value="">不限</option><option value="极好">极好 · 下楼即礁</option><option value="好">好</option><option value="一般">一般 / 平均</option><option value="弱">弱 · 需坐船</option></select></label>
+<label class="f"><span id="lblTrans">交通方式</span><select id="fTrans"><option value="">不限</option><option value="快艇">快艇可达</option><option value="水飞">水飞</option><option value="国内航班">国内航班可选</option><option value="全天候">全天候 · 不怕晚到</option></select></label>
+<label class="f"><span id="lblTag">标签</span><select id="fTag"><option value="">不限</option><option value="第一次去">第一次去</option><option value="亲子家庭">亲子家庭</option><option value="蜜月情侣">蜜月情侣</option><option value="浮潜优先">浮潜优先</option><option value="全包省心">全包省心</option><option value="大别墅带泳池">大别墅带泳池</option><option value="鲸鲨 / 蝠鲼">鲸鲨 / 蝠鲼</option><option value="海底餐厅">海底餐厅</option><option value="成人专属">成人专属</option><option value="安静小岛">安静小岛</option><option value="热闹大岛">热闹大岛</option></select></label>
+<label class="f"><span id="lblMeal">餐型</span><select id="fMeal"><option value="">不限</option><option value="AI">含一价全包 AI</option><option value="仅AI">仅全包</option><option value="灵活">餐型灵活可选</option></select></label>
+<label class="f"><span id="lblSort">排序</span><select id="fSort"><option value="rec">推荐（按档次）</option><option value="priceAsc">价格低 → 高</option><option value="priceDesc">价格高 → 低</option></select></label>
+</div>
+<div class="chips" id="chips">
+<button class="chip" data-tag="浮潜优先">🤿 浮潜优先</button>
+<button class="chip" data-tag="第一次去">✈️ 第一次去</button>
+<button class="chip" data-tag="亲子家庭">👨‍👩‍👧 亲子家庭</button>
+<button class="chip" data-tag="蜜月情侣">💑 蜜月情侣</button>
+<button class="chip" data-tag="全包省心">🍽️ 全包省心</button>
+<button class="chip" data-tag="大别墅带泳池">🏊 大别墅带泳池</button>
+</div>
+</div>
+<div class="row"><div class="count" id="count"></div><button class="btn" id="reset">清除全部筛选</button></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden><h3 id="emptyH">没有符合的岛，请放宽条件</h3><p id="emptyP">试试把浮潜改成“不限”，或换一个档次。36 个岛都在库里，放宽一项通常就能出来。</p><button class="btn" id="emptyBtn" onclick="resetAll()">清除筛选，看全部 36 个岛</button></div>
+<div class="sections">
+<section class="box"><h2 id="secWeatherH">🌦️ 天气 · 什么时候去</h2><p id="secWeatherP">马代全年 27–31°C。旱季 11 月–次年 4 月最好，12–3 月最稳；雨季 5–10 月阵雨多、价格低。鲸鲨南阿里全年可见，蝠鲼多在 5–11 月（哈尼法鲁湾 6–11 月）。水飞仅白天飞（约 06:00–16:00），晚到航班要选快艇 / 游艇全天候的岛，或在马累过夜。此为马代通用规律，不针对单个岛编天气。</p></section>
+<section class="box"><h2 id="secFeesH">💰 费用怎么算</h2><p id="taxNote"></p><p id="taxExample"></p></section>
+<section class="box"><h2 id="secBookH">📋 预订流程</h2><ol style="margin:6px 0;padding-left:18px"><li id="bk1">先用上面的筛选缩到 3–5 个候选岛</li><li id="bk2">点开详情，对比浮潜、交通、餐型</li><li id="bk3">拿 2–3 家代理的书面报价比：含不含交通、税、餐型</li><li id="bk4">确认房型、取消政策后再付款，留好确认函</li></ol></section>
+</div>
+<section class="box" style="margin-top:14px"><h2 id="klookMoreH">🎟️ 在 Klook 上订</h2><p id="klookMoreP">下面两家不在上面 36 岛库里，另加一个热门出海活动，都可以直接在 Klook 上看价预订：</p><div class="klook-links"><a class="klookBtn" id="klookLinkDhigali" target="_blank" rel="sponsored noopener noreferrer" href="https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620907&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fhotels%2Fdetail%2F78731-niva-dhigali-maldives--all-inclusive%2F">Dhigali Maldives · 在 Klook 上订 ↗</a><a class="klookBtn" id="klookLinkPlumeria" target="_blank" rel="sponsored noopener noreferrer" href="https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620898&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fhotels%2Fdetail%2F319948-plumeria-maldives%2F">Plumeria Maldives · 在 Klook 上订 ↗</a><a class="klookBtn" id="klookLinkStingray" target="_blank" rel="sponsored noopener noreferrer" href="https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620899&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F242644-stingray-snorkeling-dolphin-cruise%2F">Stingray 浮潜 & 海豚巡游 · 在 Klook 上订 ↗</a></div></section>
+<footer><span id="footerNote">说明：本页只收录度假岛，不含居民岛。餐厅名称与数量仅少数岛已核实，其余只写已核实的餐型，不编餐厅名。</span><span id="footerRenovation"></span><span id="footerExtra">；库雷杜仅淡季在入门档，旺季会超档；Soneva Fushi 的 9.7 分仅 3 条评价，样本极小，仅供参考。封面为插画，非实拍。</span><span id="footerValidity"></span><p><span id="footerBrand"></span><span id="footerContact"></span><span id="footerPriceNote"></span></p></footer>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="sheet" id="sheet"></div></div>
+<script>
+
+
+var PRICE_REFERENCE_NOTE="统一参考日期：2026-11-06（沿用原资料日期）；各岛价格未逐岛单独核实，仅供参考，以最终报价为准。";
+var WEATHER="旱季 11月–4月最佳（12–3月最稳），雨季 5–10月阵雨多价低；全年 27–31°C。水飞仅白天飞，晚到请优先快艇/游艇全天候岛。";
+var ISLANDS=[
+{id:1,cn:"班多斯",en:"Bandos Maldives",tier:1,tierName:"入门",atoll:"北马累",price:2600,priceLabel:"¥2,600–3,400",price5:"5晚约 ¥13,000–17,000（HB入门，含快艇+绿税）",rating:"Booking.com 9.0/10（1,289条）；Google 4.5（5,572条）",snorkel:"好",snorkelTxt:"好：北马累最强之一，黑鳍礁鲨常客，可直接从沙滩下水",trans:"快艇 10–15分钟，约 $94/人往返",transTags:["快艇","全天候"],meal:"BB / HB / FB / AI 可选",mealTags:["AI","灵活"],tags:["第一次去","亲子家庭","浮潜优先"],pros:"离马累最近的一档好礁岛之一，220间房，性价比高，下飞机很快上岛。",rooms:"标准海滩房 37.85㎡，豪华海滩房 54㎡，高级海滩别墅 109.7㎡",fit:"首次来马代、潜水/浮潜为主、家庭",unfit:"追求安静私密、奢华水屋者"},
+{id:2,cn:"天堂岛 · 维拉航海",en:"Villa Nautica (Paradise Island)",tier:1,tierName:"入门",atoll:"北马累",price:3000,priceLabel:"¥3,000–3,400",price5:"5晚约 ¥15,000–17,000（HB/FB沙滩别墅）",rating:"Booking.com 9.1/10（2,909条）；TripAdvisor 4.7/5（13,403条）",snorkel:"好",snorkelTxt:"好：可从岸边或水屋探索 house reef，见鲨鱼、鳐鱼、海龟；附近 Banana Reef",trans:"快艇 20分钟，约 $185/人往返",transTags:["快艇","全天候"],meal:"BB / HB / FB / AI；另有 Dine-Around Premium AI",mealTags:["AI","灵活"],tags:["第一次去","亲子家庭","蜜月情侣"],pros:"不用坐水飞就能住水屋（约77㎡起），282间房选择多，家庭和情侣都好选。",rooms:"海滩别墅、豪华海滩泳池别墅、水屋、海景套房带泳池",fit:"家庭、情侣、想住水屋但不想坐水飞者",unfit:"追求顶级珊瑚礁或安静小岛者"},
+{id:3,cn:"胡杜兰芙希",en:"Adaaran Select Hudhuran Fushi",tier:1,tierName:"入门",atoll:"北马累",price:2400,priceLabel:"¥2,400–2,600",price5:"5晚约 ¥12,000–13,000（Premium AI入门）",rating:"ZenHotels 9.2/10（8,990条）",snorkel:"好",snorkelTxt:"好：多来源称 Excellent/Very Good house reef，可直接从沙滩下水；另有 Lohis 冲浪点",trans:"快艇 30分钟；多个套餐含往返快艇",transTags:["快艇","全天候"],meal:"Premium All-Inclusive（24小时），5餐厅4酒吧",mealTags:["AI","仅AI"],tags:["全包省心","亲子家庭","第一次去"],pros:"入门档里少见的 24 小时一价全包，预算好控制，还有冲浪点。",rooms:"205间；花园/海滩别墅、家庭别墅约111㎡、日出/日落水屋",fit:"想一价全包、冲浪、家庭",unfit:"只想安静浮潜、不喝酒/不吃AI者"},
+{id:4,cn:"美露",en:"Meeru Island Resort",tier:1,tierName:"入门",atoll:"北马累",price:3100,priceLabel:"约 ¥3,100",price5:"5晚约 ¥15,500（FB入门）",rating:"Booking.com 9.4/10（1,102条）",snorkel:"一般",snorkelTxt:"一般：house reef 需坐船约10分钟（免费，每日有船），非直接岸边下水",trans:"快艇 55分钟，约 $200–210/人往返",transTags:["快艇"],meal:"FB / All-Inclusive Dine Around 为主",mealTags:["AI","灵活"],tags:["亲子家庭","热闹大岛"],pros:"大岛活动多，284间房，风帆、潜水、家庭设施齐全，住久不无聊。",rooms:"花园房 50㎡，海滩别墅 56㎡，按摩浴缸海滩别墅 80㎡，按摩浴缸水屋 86㎡",fit:"活动多、家庭、风帆/潜水",unfit:"以“出门即礁”为第一诉求者；怕长途快艇者"},
+{id:5,cn:"库雷杜",en:"Kuredu Island Resort",tier:1,tierName:"入门",atoll:"拉维亚尼",price:4200,priceLabel:"约 ¥4,200（淡季）",price5:"5晚约 ¥21,000（仅淡季）；旺季约 ¥28,000 会超入门档",rating:"Google 4.8/5（2,549条）；TripAdvisor 4.7/5",snorkel:"极好",snorkelTxt:"极好：马代最佳 house reef 之一，环岛两条礁，多处沙滩可直接下水，有沉船浮潜点",trans:"水飞 40分钟约 $400/人往返；或内陆机35分钟+快艇",transTags:["水飞","国内航班"],meal:"BB / HB / FB / All-Inclusive Plus / Gold",mealTags:["AI","灵活"],tags:["浮潜优先","亲子家庭"],pros:"浮潜发烧友的入门首选，礁好、岛大、运动设施多。注意只在淡季守得住入门价。",rooms:"383–389间；花园/海滩平房 54–66㎡，Sangu水屋，私人泳池别墅 9间",fit:"潜水/浮潜发烧友、运动型家庭",unfit:"预算卡死入门档且只能旺季出行者；晚到航班者"},
+{id:6,cn:"维拉曼多",en:"Vilamendhoo Island Resort",tier:1,tierName:"入门",atoll:"南阿里",price:3200,priceLabel:"¥3,200–4,000",price5:"5晚约 ¥16,000–20,000（FB入门）",rating:"TripAdvisor 4.8/5；Trivago 9.5/10（14,973条）",snorkel:"极好",snorkelTxt:"极好：被称马代最佳珊瑚礁之一，任何一点沙滩都能下水；海龟、礁鲨、鹰鳐常见。南阿里可追鲸鲨",trans:"水飞 25分钟，仅白天",transTags:["水飞"],meal:"FB / All-Inclusive Plus / Dine Around AI",mealTags:["AI","灵活"],tags:["浮潜优先","鲸鲨 / 蝠鲼","蜜月情侣"],pros:"礁况顶级 + 鲸鲨区，浮潜性价比极高。",rooms:"海滩别墅 55㎡，浪漫海滩别墅 65㎡带按摩浴缸，浪漫水屋 85㎡（水屋区成人限定）",fit:"浮潜/潜水第一诉求的情侣、鲸鲨爱好者",unfit:"带小孩想住水屋者；怕强流者"},
+{id:7,cn:"奥露维丽",en:"Sun Siyam Olhuveli",tier:1,tierName:"入门",atoll:"南马累",price:2700,priceLabel:"¥2,700–3,800",price5:"5晚约 ¥13,500–19,000（BB/HB入门）",rating:"TripAdvisor 4.5/5；Trivago 9.3/10（21,848条）",snorkel:"一般",snorkelTxt:"一般：近岸活珊瑚有限；亮点是夜间码头灯光下看蝠鲼",trans:"快艇 45分钟，约 $250–260/人往返",transTags:["快艇","全天候"],meal:"BB / HB / FB / AI（Dine-Around AI）",mealTags:["AI","灵活"],tags:["亲子家庭","热闹大岛","第一次去"],pros:"327间大岛、餐厅多、最长泳池 210m，住 5–7 晚不无聊，入门价能住大别墅。",rooms:"海滩亭 50㎡，豪华海滩别墅 80㎡，豪华海滩泳池别墅 91㎡，豪华水上泳池别墅 112㎡",fit:"想住大岛、餐厅多的家庭/情侣",unfit:"以 house reef 为第一诉求者；怕大岛人多者"},
+{id:8,cn:"艾拉杜",en:"Ellaidhoo Maldives by Cinnamon",tier:1,tierName:"入门",atoll:"北阿里",price:3160,priceLabel:"约 ¥3,160（快艇）",price5:"5晚约 ¥15,800（快艇）；水飞约 ¥18,000–19,000",rating:"Google 4.8/5（2,595条）；TripAdvisor 4.5/5（5,858条）",snorkel:"极好",snorkelTxt:"极好：1,600m 环岛礁，距岸仅20m即有落差，7个出入口，黑鳍/灰礁鲨、海龟、鳐鱼常见",trans:"快艇 90分钟约 $250/人往返，或水飞 25分钟约 $405–482/人往返",transTags:["快艇","水飞"],meal:"FB / Soft AI / AI",mealTags:["AI","灵活"],tags:["浮潜优先","第一次去","蜜月情侣"],pros:"小岛 112 间、礁离岸极近，性价比礁控首选，快艇版守得住入门档。",rooms:"海滩平房、高级海滩房、水屋 79㎡、日落水屋带按摩浴缸、水上套房带泳池",fit:"潜水/浮潜发烧友、性价比礁控、情侣",unfit:"追求新装修奢华感者；晕船者（快艇90分钟）"},
+{id:9,cn:"库拉玛蒂",en:"Kuramathi / Niva Kuramathi",tier:2,tierName:"中档",atoll:"北阿里",price:6000,priceLabel:"¥6,000–7,000",price5:"5晚约 ¥30,000–35,000（Dine Around AI，分房型）",rating:"TripAdvisor 优秀 6,236条、很好 819条，共约 7,418条",snorkel:"好",snorkelTxt:"好：礁贯穿全岛，可直接从沙滩下水；绿海龟、玳瑁全年，礁鲨、鳐鱼常见",trans:"水飞 20–25分钟，或快艇 75–90分钟；水飞仅白天 06:00–15:30",transTags:["水飞","快艇"],meal:"B&B / HB / FB；AI最少3晚，Dine Around AI最少4晚，9间点菜餐厅",mealTags:["AI","灵活"],tags:["第一次去","亲子家庭","蜜月情侣","浮潜优先"],pros:"348栋、11种房型，选择最多的大岛之一，有拖尾沙洲，第一次去很难选错。",rooms:"沙滩别墅 70㎡，豪华水屋 115㎡，带泳池水屋 142㎡，房型 70–310㎡，113栋带私人泳池",fit:"首次来马代、情侣/家庭，想要选择多、餐厅多、沙洲",unfit:"想要小而安静的岛；晚到者（无夜间水飞）"},
+{id:10,cn:"坎迪玛",en:"Kandima Maldives",tier:2,tierName:"中档",atoll:"达鲁",price:5000,priceLabel:"¥5,000–6,000",price5:"5晚约 ¥25,000–30,000（含国内航班/水飞）",rating:"Booking.com 8.7/10（1,200+条，来源：Booking.com）；Traveloka 9.1/10（480条）",snorkel:"一般",snorkelTxt:"一般：house reef 需坐船5分钟，每日免费船；岸边礁较普通，精彩处需坐船",trans:"水飞约40分钟，或国内航班25–35分钟+快艇15–20分钟",transTags:["水飞","国内航班"],meal:"B&B / Half Board Plus / Full Board Plus / Premium AI（最少4晚）",mealTags:["AI","灵活"],tags:["亲子家庭","热闹大岛"],pros:"年轻好动的岛，270间，餐厅和运动多，适合爱热闹的情侣和团体。",rooms:"海滩/天空工作室 55㎡，海洋泳池别墅 90–95㎡，海滩泳池别墅 105–125㎡",fit:"好动情侣/家庭、团体",unfit:"岸边浮潜优先者；想要小而安静的岛者"},
+{id:11,cn:"森塔拉大岛 · 中央格兰德",en:"Machchafushi Island Resort & Spa / Centara Grand Island Resort",aliases:["Machchafushi","Machchafushi Island Resort & Spa Maldives","The Centara Collection","Centara Grand","Centara Grand Island Resort","玛查富士"],tier:2,tierName:"中档",atoll:"南阿里",price:6000,priceLabel:"¥6,000–8,000",price5:"5晚约 ¥30,000–40,000（AI水屋，含水飞）",rating:"Google 4.7/5（1,374条）",snorkel:"好",snorkelTxt:"好：house reef 色彩丰富，岛外有沉船潜点，每天从别墅甲板/岸边见海龟和热带鱼",trans:"水飞约25分钟，仅白天 06:00–15:45；晚到可国内航班+快艇",transTags:["水飞","国内航班"],meal:"Ultimate / Premium All-Inclusive 为主，3餐厅",mealTags:["AI","仅AI"],tags:["全包省心","亲子家庭","鲸鲨 / 蝠鲼"],pros:"真正的全包不用再掏钱包，南阿里鲸鲨/蝠鲼区，112栋水屋选择好。",rooms:"海滩套房/豪华水上别墅 86㎡，家庭水上别墅 93㎡，高级日落水上泳池别墅 110㎡",fit:"情侣/家庭，想要真正AI、鲸鲨/蝠鲼区",unfit:"晚到者；不喝酒/不吃AI价值者"},
+{id:12,cn:"伊鲁弗士",en:"Sun Siyam Iru Fushi",tier:2,tierName:"中档",atoll:"诺努",price:5000,priceLabel:"¥5,000–8,000",price5:"5晚约 ¥25,000–40,000（沙滩别墅）；水屋AI会超档",rating:"Booking.com 9.4/10（453条）；Google 4.8/5（1,883条）",snorkel:"好",snorkelTxt:"好：诺努环礁最佳 house reef 之一，海龟和礁鲨可从水屋看到；小丑鱼花园",trans:"水飞约45分钟，仅白天；约 $490–515/成人往返",transTags:["水飞"],meal:"24小时 Premium All-Inclusive（Dine Around可选），15餐厅/酒吧",mealTags:["AI","灵活"],tags:["亲子家庭","大别墅带泳池","全包省心"],pros:"221栋全部带私人泳池，15间餐厅，美食和大别墅在中档里很突出。",rooms:"豪华海滩别墅 125㎡，豪华海滩泳池别墅 192㎡，水上泳池别墅 123㎡",fit:"家庭+情侣、大岛、美食爱好者",unfit:"5晚水屋AI按中档预算者；晚到者"},
+{id:13,cn:"暹罗世界",en:"Siyam World Maldives",tier:2,tierName:"中档",atoll:"诺努",price:7000,priceLabel:"¥7,000–8,000",price5:"5晚约 ¥35,000–40,000（泳池海滩别墅，淡季）；水屋带滑梯超档",rating:"Booking.com 9.4/10（600+条，来源：Booking.com）",snorkel:"好",snorkelTxt:"好：1.5km house reef，33个潜点；滑梯别墅重在玩乐，最佳礁段需坐船/导览",trans:"水飞 40–45分钟，或国内航班约30分钟+快艇10–15分钟",transTags:["水飞","国内航班"],meal:"WOW! Premium All-Inclusive（24小时）为主，11–18间餐厅",mealTags:["AI","仅AI"],tags:["亲子家庭","热闹大岛","全包省心"],pros:"马代少见的水上乐园型大岛：滑梯水屋、卡丁车、全包，孩子和团体玩得开。",rooms:"475–499栋，每类都有私人泳池；泳池海滩别墅 80㎡起，水上泳池别墅带滑梯 81–84㎡起",fit:"家庭/好动团体，想要全包+水上乐园",unfit:"安静蜜月/只浮潜的情侣；中档预算想住水屋者"},
+{id:14,cn:"诺瓦",en:"Nova Maldives",tier:2,tierName:"中档",atoll:"南阿里",price:5000,priceLabel:"¥5,000–7,000",price5:"5晚约 ¥25,000–35,000（含水飞）",rating:"Booking.com 9.5/10（103条，样本小）；综合 4.7/5（1,911条）",snorkel:"好",snorkelTxt:"好：礁落差距沙滩仅20m，可步行入水；海龟/礁鲨/鹰鳐/常驻章鱼；鲸鲨保护区目击率 >70%",trans:"水飞约25分钟，仅白天；约 $475/成人往返",transTags:["水飞"],meal:"Full Board Plus 为主；Premium AI 升级约 +$130/人/天",mealTags:["AI","灵活"],tags:["浮潜优先","鲸鲨 / 蝠鲼","安静小岛","蜜月情侣"],pros:"只有 76 栋的小而精新岛，礁近、鲸鲨区、安静，适合认真浮潜的情侣。",rooms:"海滩别墅 80㎡，日落海滩泳池别墅 160㎡，水屋 125㎡，水上泳池别墅 160㎡",fit:"浮潜者/鲸鲨追逐者、情侣，想要小岛",unfit:"晚到者；想要很多餐厅/大度假村感者"},
+{id:15,cn:"阿瓦尼+法雷斯",en:"Avani+ Fares Maldives",tier:2,tierName:"中档",atoll:"巴阿",price:5000,priceLabel:"¥5,000–8,000",price5:"5晚约 ¥25,000–40,000（入门房型；水飞另计）",rating:"Booking.com 8.8/10（130条）",snorkel:"好",snorkelTxt:"好：House reef 被评 Outstanding，2.6km 长；可出游哈尼法鲁湾看蝠鲼（季节性）",trans:"水飞 35分钟 $600/成人往返；或国内航班+快艇30分钟 $500/成人往返",transTags:["水飞","国内航班"],meal:"B&B / HB / FB / AI / Premium AI",mealTags:["AI","灵活"],tags:["浮潜优先","鲸鲨 / 蝠鲼","亲子家庭"],pros:"巴阿生态环礁的新度假村，礁长、蝠鲼季有优势，适合自然和潜水爱好者。",rooms:"176栋；海景工作室、海滩别墅、海滩泳池别墅、水上别墅、水上泳池别墅",fit:"自然/潜水/蝠鲼爱好者、家庭",unfit:"晚到者；想要便宜交通者"},
+{id:16,cn:"维拉公园 · 太阳岛",en:"Villa Park Sun Island",tier:2,tierName:"中档",atoll:"南阿里",price:5000,priceLabel:"¥5,000–7,000",price5:"5晚约 ¥25,000–35,000（含国内航班）",rating:"ZenHotels 9.4/10（12,829条）",snorkel:"一般",snorkelTxt:"一般：泻湖易游泳而非落差浮潜，招牌礁生物需坐船；亮点是鲸鲨保护区出海",trans:"国内航班约20分钟+快艇约10分钟；或水飞约25–35分钟",transTags:["国内航班","水飞"],meal:"B&B / HB / FB / AI；AI升级约 +$95/人/天",mealTags:["AI","灵活"],tags:["亲子家庭","热闹大岛","鲸鲨 / 蝠鲼"],pros:"马代最大度假岛之一（1.6km，462栋），性价比大岛，鲸鲨出游方便。",rooms:"Sun Villa 46㎡，海滩别墅 35㎡，水屋 73㎡，泻湖海滩泳池别墅 117㎡，16类房型",fit:"家庭/大团体、鲸鲨出游、性价比大岛",unfit:"house reef 纯粹主义者；想要小而私密者"},
+{id:17,cn:"丽笙蓝标",en:"Radisson Blu Resort Maldives",tier:3,tierName:"高端",atoll:"南阿里",price:8000,priceLabel:"¥8,000–11,000",price5:"5晚约 ¥40,000–55,000；4晚HB实查 ¥29,800/2人含接送（2026-11-05）",rating:"Booking.com 9.1/10（约1,070条）",snorkel:"弱",snorkelTxt:"弱：house reef 正在恢复，珊瑚不如其他环礁鲜艳，坐船出海浮潜更好；鲸鲨需坐船约 $200/人",trans:"水飞约30分钟；或国内航班20分钟+快艇15分钟；水飞往返约 $990/成人",transTags:["水飞","国内航班"],meal:"BB / HB / FB / AI 均可选；AI含自助+4间点菜餐厅每餐 $40 抵扣",mealTags:["AI","灵活"],tags:["大别墅带泳池","亲子家庭","鲸鲨 / 蝠鲼"],pros:"128栋全部带私人泳池，别墅特别大（沙屋215㎡、水屋220㎡），适合看重房间和泳池的人。别把它当浮潜岛选。",rooms:"沙滩别墅 215㎡，水上别墅 220㎡，最大 790㎡，全部带私人泳池",fit:"想要每栋都带大泳池+鲸鲨出海的家庭/朋友",unfit:"以岸边浮潜珊瑚为首要诉求者"},
+{id:18,cn:"莉莉海滩",en:"Lily Beach Resort & Spa",tier:3,tierName:"高端",atoll:"南阿里",price:10000,priceLabel:"约 ¥10,000",price5:"5晚约 ¥50,000（海滩别墅，含水飞）",rating:"Booking.com 9.2/10（744条）；Agoda 9.2/10（428条）",snorkel:"好",snorkelTxt:"好：礁分 8.8/Excellent，全马代前列；10个入水点，岸边即达礁壁；鲸鲨成功率约80%",trans:"水飞约25分钟，约 $500/人往返，仅白天",transTags:["水飞"],meal:"仅 Platinum Plan AI，无 HB/BB，含4餐厅、高端酒水、每日迷你吧、3次出海",mealTags:["AI","仅AI"],tags:["浮潜优先","全包省心","鲸鲨 / 蝠鲼","亲子家庭"],pros:"浮潜好 + 真全包 + 鲸鲨区，三项都强的老牌高端岛，省心程度很高。",rooms:"沙滩别墅 68㎡起，泻湖别墅 90㎡带池，豪华水屋 126㎡，日落水上套房 182㎡",fit:"浮潜/鲸鲨优先、想一价全包的家庭与情侣",unfit:"只要成人安静氛围者；想自由选 HB/BB 者"},
+{id:19,cn:"胡拉瓦尔希",en:"Hurawalhi Island Resort",tier:3,tierName:"高端",atoll:"拉维亚尼",price:8000,priceLabel:"¥8,000–11,000",price5:"5晚约 ¥39,000–55,000（Ocean Villa起）",rating:"Booking.com 9.7/10（233条）；综合 4.8/5（5,632条）",snorkel:"好",snorkelTxt:"好：礁分 8.0/Excellent；礁鲨、海龟、蝠鲼常客；有珊瑚白化记录",trans:"水飞约40分钟，唯一方式，约 $475/人往返，仅白天",transTags:["水飞"],meal:"All-Inclusive Plus；5.8 海底餐厅为付费加项",mealTags:["AI","仅AI"],tags:["成人专属","蜜月情侣","海底餐厅","浮潜优先"],pros:"成人专属（15+）+ 5.8 米海底餐厅，蜜月氛围和浮潜兼得。",rooms:"90栋成人专属；Ocean Villa 105㎡，海滩/海洋泳池别墅 132㎡带无边泳池",fit:"成人情侣/蜜月、潜水与蝠鲼爱好者、海底餐厅打卡者",unfit:"带小孩的家庭（严格成人专属）"},
+{id:20,cn:"奥臻 · 博利富士",en:"OZEN Reserve Bolifushi",tier:3,tierName:"高端",atoll:"南马累",price:8500,priceLabel:"¥8,500–11,000",price5:"5晚约 ¥42,700–54,700（接送已含）",rating:"Booking.com 9.2/10（517条）",snorkel:"一般",snorkelTxt:"平均偏好：被称南马累较健康的 house reef 之一，但实测珊瑚普通、可浮潜段不长",trans:"豪华双体船/快艇约35分钟，全天候运行，无水飞需求",transTags:["快艇","全天候"],meal:"RESERVE All-Inclusive 高端全包，含5餐厅、管家、每日迷你吧",mealTags:["AI","仅AI"],tags:["全包省心","大别墅带泳池","蜜月情侣"],pros:"不用坐水飞、晚到也能上岛，90栋全带泳池，部分水屋带滑梯直入泻湖。",rooms:"Earth Pool Villa 175–210㎡，Ocean Pool Suite 238㎡，全部带私人泳池",fit:"不想坐水飞、晚到航班、想要全别墅带池+滑梯水屋者",unfit:"以 house reef 珊瑚质量为第一诉求者"},
+{id:21,cn:"洲际 · 马穆纳加",en:"InterContinental Maamunagau",tier:3,tierName:"高端",atoll:"拉阿",price:9120,priceLabel:"约 ¥9,120",price5:"5晚约 ¥45,600",rating:"Booking.com 9.4/10（109条）",snorkel:"好",snorkelTxt:"好：强 house reef + 蝠鲼保护区；泻湖为幼年蝠鲼觅食地（5–11月）",trans:"水飞约35分钟，往返 $710/成人，仅白天",transTags:["水飞"],meal:"BB / HB / FB / AI 可选；Club 含早餐、下午茶、餐前酒；HB为 Dine Around 晚餐",mealTags:["AI","灵活"],tags:["鲸鲨 / 蝠鲼","大别墅带泳池","亲子家庭"],pros:"81栋全带泳池，蝠鲼季（5–11月）优势明显，IHG 会员友好。",rooms:"沙滩/泻湖/水上三类，泻湖别墅两层带无边泳池，全部带私人泳池",fit:"蝠鲼季出行的家庭/情侣、IHG会员",unfit:"预算卡下限且不选HB升档者"},
+{id:22,cn:"卓美亚 · 奥哈哈里",en:"Jumeirah Maldives Olhahali",tier:3,tierName:"高端",atoll:"北马累",price:10000,priceLabel:"¥10,000–11,000",price5:"5晚约 ¥50,000–55,000（未含接送；快艇往返 $650/成人）",rating:"Booking.com 9.1/10（110条）",snorkel:"好",snorkelTxt:"好：被评 Great House Reef；章鱼、礁鲨、海龟、玳瑁、拿破仑鱼、鳐鱼均有报告；岛一侧禁浮潜",trans:"快艇约55分钟（全天候）；或水飞约15分钟（仅白天）",transTags:["快艇","水飞","全天候"],meal:"BB / HB / FB / AI 均有售（以 BB+AI 为主）",mealTags:["AI","灵活"],tags:["大别墅带泳池","蜜月情侣","浮潜优先"],pros:"67栋全别墅带无边泳池+屋顶露台，设计感强，又离马累近、晚到可走快艇。",rooms:"水/海滩别墅室内 110㎡、总面积 351㎡，泳池 7×3.5m，全部带私人无边泳池+屋顶露台",fit:"设计控、想要大别墅+屋顶露台+近马累的情侣",unfit:"预算敏感者（接送另计且不便宜）"},
+{id:23,cn:"尤与我",en:"You & Me Maldives",tier:3,tierName:"高端",atoll:"拉阿",price:8000,priceLabel:"¥8,000–11,000",price5:"5晚约 ¥40,000–55,000",rating:"Booking.com 9.5/10（184条）",snorkel:"一般",snorkelTxt:"平均：可从别墅直接下水，但主 house reef 需坐短途船；AI含一次导览浮潜",trans:"水飞约45分钟约 $485/人往返；或国内航班30分钟+快艇20分钟",transTags:["水飞","国内航班"],meal:"Premium All-Inclusive（Dine Around，5餐厅）；H2O 海底餐厅不含",mealTags:["AI","仅AI"],tags:["成人专属","蜜月情侣","海底餐厅"],pros:"成人专属（16+），109栋里99栋水上，带滑梯水屋 + H2O 海底餐厅，蜜月玩法集中。",rooms:"Lagoon Villa 55㎡，Aqua Suite带滑梯 65㎡，Aqua Suite带泳池 80㎡",fit:"成人情侣/蜜月、想要水滑梯水屋+海底餐厅者",unfit:"带小孩者；house reef 岸边直达优先者"},
+{id:24,cn:"隐世海滩",en:"Hideaway Beach Resort",tier:3,tierName:"高端",atoll:"哈阿里",price:9380,priceLabel:"约 ¥9,380",price5:"5晚约 ¥46,900（豪华水屋全包含水飞起）",rating:"Booking.com 9.0/10（361条）",snorkel:"好",snorkelTxt:"好：双 house reef 系统；多来源称北马代最佳 house reef 之一，礁区多样",trans:"水飞约75分钟直达 $665/成人往返；或国内航班50分钟+快艇 $444/成人往返",transTags:["水飞","国内航班"],meal:"BB / HB / FB / White Platinum AI",mealTags:["AI","灵活"],tags:["浮潜优先","大别墅带泳池","安静小岛","亲子家庭"],pros:"极北清静、别墅超大、双礁系统，适合认真浮潜和长住。代价是交通最折腾（约1.5小时）。",rooms:"103栋全别墅；两卧家庭沙滩宅邸 500㎡以上，多数高端房型带私人泳池",fit:"想要极北清静+超大别墅+认真浮潜/潜水的家庭与长住客",unfit:"怕折腾者"},
+{id:25,cn:"阿米拉",en:"Amilla Maldives",tier:3,tierName:"高端",atoll:"巴阿",price:10000,priceLabel:"¥10,000–13,000",price5:"5晚约 ¥50,000–65,000（HB入门；AI/旺季易超档）",rating:"Booking.com 9.1/10（102条）；Google 4.7/5（434条）",snorkel:"好",snorkelTxt:"好（有分歧）：礁环绕全岛，Reef水屋梯子直达，龟、鹰鳐、多类鲨鱼常见；个别来源给礁分较低，已标注分歧",trans:"水飞约35分钟 $850/成人往返；晚到可国内航班+短途快艇",transTags:["水飞","国内航班"],meal:"BB / HB / FB / Dine Around AI 可选，7餐厅",mealTags:["AI","灵活"],tags:["大别墅带泳池","鲸鲨 / 蝠鲼","浮潜优先","亲子家庭"],pros:"67栋全带泳池，Reef 水屋下楼梯就是礁，巴阿蝠鲼季同样有优势。",rooms:"水上泳池别墅 220㎡，Reef水上泳池别墅 220㎡，海滩泳池别墅总面积 470㎡",fit:"蝠鲼季出行的家庭、想要梯子直下礁的浮潜者",unfit:"预算卡高端中段以下者"},
+{id:26,cn:"赫里坦斯 · 阿拉",en:"Heritance Aarah",tier:3,tierName:"高端",atoll:"拉阿",price:11160,priceLabel:"约 ¥11,160",price5:"5晚约 ¥55,800（海滩别墅+水飞）",rating:"Booking.com 9.6/10（75条，样本小）；Google 4.9/5（1,263条）",snorkel:"一般",snorkelTxt:"平均偏好：礁分 7.0/Very Good，高于马代平均；黑鳍礁鲨、鹰鳐常见；亮点是船程45分钟的哈尼法鲁湾蝠鲼（6–11月）",trans:"水飞约40分钟约 $595/人往返；或国内航班+快艇约 $505/人往返",transTags:["水飞","国内航班"],meal:"仅 Premium All-Inclusive，含7餐厅 dine-around、高端酒水",mealTags:["AI","仅AI"],tags:["全包省心","亲子家庭","鲸鲨 / 蝠鲼"],pros:"仅全包、7餐厅任吃，儿童俱乐部大，吃货和带娃家庭省心。",rooms:"150栋；海滩别墅 88㎡，Ocean Villa 93㎡带玻璃地板，日落泳池海滩别墅 139㎡，双层 Ocean Suite 158㎡带管家",fit:"家庭（儿童俱乐部大）、吃货、蝠鲼季出行者",unfit:"只要二人世界、怕小孩多者"},
+{id:27,cn:"索尼娃芙希",en:"Soneva Fushi",tier:4,tierName:"奢华",atoll:"巴阿",price:13140,priceLabel:"¥13,140 起",price5:"5晚约 ¥65,700 起（入门水屋，未计水飞与税费）",rating:"Booking.com 9.7/10（仅3条，样本极小，谨慎看）；Traveloka 9.2/10（9条）",snorkel:"好",snorkelTxt:"好：别墅外即有 thriving house reef；可乘船去哈尼法鲁湾看季节性蝠鲼",trans:"水飞约30分钟，仅白天；共享往返约 $1,300/成人（淡季约 $950）",transTags:["水飞"],meal:"BB 为基础；可升级 HB / FB / Soneva Unlimited（约 $1,250/成人/晚）",mealTags:["灵活"],tags:["蜜月情侣","亲子家庭","鲸鲨 / 蝠鲼","安静小岛"],pros:"赤脚奢华的代表作，管家服务，水上 Reserve 带滑梯和私人泳池，原生态感最强。",rooms:"1卧水上 Reserve 585㎡，2卧 857㎡，带滑梯、私人泳池",fit:"追求原生态奢华、家庭/蜜月、蝠鲼季、赤脚奢华爱好者",unfit:"预算敏感、想全包省心、晚到需次日水飞者"},
+{id:28,cn:"四季 · 兰达吉拉瓦鲁",en:"Four Seasons Landaa Giraavaru",tier:4,tierName:"奢华",atoll:"巴阿",price:15440,priceLabel:"约 ¥15,440 起",price5:"5晚约 ¥77,200 起（未计水飞）",rating:"Google 4.8/5（406条）；TripAdvisor 4.9/5（1,896条）；Booking.com 9.2/10（70条）",snorkel:"弱",snorkelTxt:"弱：house reef 接近没有/较弱，近岸多为人工珊瑚架；亮点是乘船 Manta-on-Call 去哈尼法鲁湾",trans:"水飞 35–40分钟+3分钟快艇，仅白天；晚到需先住 Kuda Huraa 次日转",transTags:["水飞"],meal:"BB 为基础；HB / FB 可选，无标准 AI",mealTags:["灵活"],tags:["亲子家庭","鲸鲨 / 蝠鲼","大别墅带泳池"],pros:"四季的服务和海洋科研、Ayurveda Spa 是强项，103栋全带泳池，带娃和看蝠鲼都稳。不要冲着岸边浮潜选它。",rooms:"Premier海滨泳池平房 77㎡，海滩泳池别墅 137㎡，水上别墅（2019翻新），全部带私人泳池",fit:"家庭、海洋科研/蝠鲼爱好者、品牌稳定性优先者",unfit:"以每天下楼浮潜为核心诉求者"},
+{id:29,cn:"港丽 · 拉格利",en:"Conrad Maldives Rangali",tier:4,tierName:"奢华",atoll:"南阿里",price:13000,priceLabel:"¥13,000–26,000",price5:"5晚约 ¥65,000–130,000（按水屋计）",rating:"Booking.com 9.6/10（203条）；综合 4.6/5（7,420条）",snorkel:"好",snorkelTxt:"好（有保留）：house reef 距沙滩仅50m、长 1,000m+；另有来源称礁较斑驳；南阿里全年鲸鲨船潜闻名",trans:"水飞约30分钟为主；晚到可国内航班20分钟+快艇30分钟",transTags:["水飞","国内航班"],meal:"HB 为常见套餐；BB、FB 也有，无标准 AI",mealTags:["灵活"],tags:["海底餐厅","鲸鲨 / 蝠鲼","蜜月情侣"],pros:"双岛度假村 + Ithaa 海底餐厅 + The Muraka 水下别墅，体验独一份。",rooms:"水上别墅 86㎡起，豪华海滩泳池别墅 300㎡，3卧海滩套房 668㎡，Muraka海底别墅约550㎡",fit:"想吃海底餐厅、看鲸鲨、双岛体验、成人蜜月者",unfit:"只想每天步行下水浮潜、不想为餐饮/水飞另付高额附加者"},
+{id:30,cn:"华尔道夫 · 伊萨富士",en:"Waldorf Astoria Ithaafushi",tier:4,tierName:"奢华",atoll:"南马累",price:20200,priceLabel:"¥20,200–26,200",price5:"5晚约 ¥101,000–131,000",rating:"综合 4.8/5（3,354条）；Trivago 9.6/10（1,722条）",snorkel:"好",snorkelTxt:"好：礁环绕约80%岛周，海龟常见；但有评价称好但非顶级（对比偏远环礁）",trans:"豪华游艇约35–45分钟，24小时运行，无水飞；往返约 $960/成人（另加税费）",transTags:["快艇","全天候"],meal:"BB / HB / FB，无 AI；HB约 +$128/人/天，FB约 +$220/人/天",mealTags:["灵活"],tags:["大别墅带泳池","亲子家庭","蜜月情侣"],pros:"119栋全带泳池、别墅 234㎡起，游艇全天候接送，晚到早走都不慌，餐饮选择多。",rooms:"King海滩别墅 234㎡起，King Reef别墅 279㎡，King水上别墅 283㎡，3卧水上别墅 1,113㎡",fit:"晚到/早走不想等水飞、餐饮多、大别墅家庭/庆典者",unfit:"追求最原始远环礁礁况、想全包者"},
+{id:31,cn:"JOALI",en:"JOALI Maldives",tier:4,tierName:"奢华",atoll:"拉阿",price:15320,priceLabel:"约 ¥15,320 起",price5:"5晚约 ¥76,600 起（未计水飞与HB）",rating:"综合 4.7/5（1,029条）；Booking.com 9.4/10（109条）",snorkel:"一般",snorkelTxt:"平均：适合休闲浮潜（小丑鱼、礁鱼、鳐鱼），但不是突出型；亮点在拉阿环礁船潜",trans:"水飞 40–45分钟为主；备选国内航班35分钟+快艇15分钟；水飞往返约 $1,340/成人",transTags:["水飞","国内航班"],meal:"BB / HB，无 AI；HB约 +$150/人/天",mealTags:["灵活"],tags:["大别墅带泳池","蜜月情侣","亲子家庭"],pros:"艺术沉浸主题，73栋全带泳池、每栋有管家，住得精致、拍照出片。",rooms:"水上泳池别墅 100㎡，豪华海滩泳池别墅 117㎡，全部带私人泳池",fit:"艺术/设计爱好者、家庭、想住得精致且不介意船潜者",unfit:"以 house reef 为第一诉求、想全包者"},
+{id:32,cn:"瑞吉 · 沃木里",en:"St. Regis Maldives Vommuli",tier:4,tierName:"奢华",atoll:"达阿鲁",price:13500,priceLabel:"¥13,500–30,400",price5:"5晚约 ¥67,500–152,000",rating:"TripAdvisor 4.9/5（1,786条）；Google 4.9/5（3,267条）",snorkel:"一般",snorkelTxt:"平均（证据冲突）：一来源称 Outstanding，另一来源称沙滩外无珊瑚礁、最好浮潜需短途船；结论：岸边弱，船潜好",trans:"水飞约40–45分钟；水飞往返约 $870/成人",transTags:["水飞"],meal:"BB / HB / FB，无传统 AI；HB为早+晚3道式",mealTags:["灵活"],tags:["大别墅带泳池","蜜月情侣"],pros:"瑞吉管家服务 + 标志性建筑设计，77栋全带泳池，蜜月和庆典仪式感强。",rooms:"花园别墅 150㎡起，海滩/水上别墅 182㎡，最大庄园 1,540㎡，全部带私人泳池",fit:"品牌管家服务、建筑设计、蜜月/庆典者",unfit:"只想岸边浮潜、介意水飞45分钟+只能白天飞者"},
+{id:33,cn:"丽思卡尔顿 · 法里",en:"Ritz-Carlton Maldives Fari",tier:4,tierName:"奢华",atoll:"北马累",price:17760,priceLabel:"¥17,760–34,860",price5:"5晚约 ¥88,800–174,300",rating:"Google 4.8/5（约350条）；Booking.com 9.8/10（37条，样本小）",snorkel:"一般",snorkelTxt:"平均：礁分 6.4/10，属 Good House Reef 但为人造岛，礁墙在水屋前、沙滩附近有限；需乘船去 Banana Reef 等",trans:"快艇约45分钟，24小时按需，往返约 $1,027/成人；备选水飞10–15分钟约 $1,800/人往返",transTags:["快艇","水飞","全天候"],meal:"BB / HB / FB，无 AI；HB约 +$150/人/天",mealTags:["灵活"],tags:["大别墅带泳池","亲子家庭","蜜月情侣"],pros:"快艇全天候 + 管家 + Fari Marina 餐饮圈，晚到早走最省心的一线奢华岛。",rooms:"约100栋全带泳池+管家；泻湖/海洋/海滩泳池别墅 150–155㎡起，4卧庄园 1,500㎡",fit:"晚到/早走、想要大泳池别墅+管家+餐饮圈、家庭者",unfit:"追求天然岛屿感/顶级 house reef、想全包者"},
+{id:34,cn:"帕蒂娜 · 法里",en:"Patina Maldives Fari",tier:4,tierName:"奢华",atoll:"北马累",price:14200,priceLabel:"¥14,200–16,260",price5:"5晚约 ¥71,000–81,300（按泳池别墅计）",rating:"Google 4.8/5（299条）；TripAdvisor 4.9/5（2,185条）；Booking.com 9.3/10（44条）",snorkel:"一般",snorkelTxt:"平均偏好：一来源称鲜活易达，另一来源称 house reef 需划船10–15分钟；有珊瑚保育项目",trans:"豪华快艇 45–55分钟为主，往返约 $1,100/人；备选水飞10–15分钟",transTags:["快艇","水飞","全天候"],meal:"BB / HB / FB，无 AI；HB约 +$140/人/天",mealTags:["灵活"],tags:["蜜月情侣","亲子家庭","大别墅带泳池"],pros:"建筑、艺术、美食都在线，还能逛 Fari Marina，年轻奢华感最强的一档。",rooms:"Studio 60㎡无泳池，1卧水/海滩泳池别墅 170–240㎡，2卧 405–600㎡，海滩屋 1,800㎡",fit:"建筑/艺术/美食爱好者、想逛 Fari Marina、情侣/家庭",unfit:"想要传统茅草/丛林感、想全包、只想下楼即浮潜者"},
+{id:35,cn:"安纳塔拉 · 基哈瓦",en:"Anantara Kihavah",tier:4,tierName:"奢华",atoll:"巴阿",price:13600,priceLabel:"¥13,600–15,600",price5:"5晚约 ¥60,400–78,100（按水屋+水飞+HB计）",rating:"Booking.com 9.6/10（243条）",snorkel:"好",snorkelTxt:"好：被称马代最容易且最有回报的浮潜之一；最佳点在码头至水上Spa之间，大片珊瑚花园，海龟/鹰鳐常见",trans:"水飞 30–35分钟；晚到有国内航班备选",transTags:["水飞","国内航班"],meal:"BB / HB / FB 为常见；SEA 海底餐厅另收费",mealTags:["灵活"],tags:["浮潜优先","海底餐厅","蜜月情侣","亲子家庭"],pros:"浮潜好 + SEA 海底餐厅 + SKY 天文台观星，三合一很难替代，80栋全带泳池。",rooms:"海滩泳池别墅约258㎡，水上泳池别墅约258–267㎡，带玻璃底浴缸/地板、私人无边泳池",fit:"浮潜/潜水+海底餐厅+观星三合一、蜜月、家庭者",unfit:"只想最便宜入门价、介意餐饮附加高者"},
+{id:36,cn:"白马庄园 · 兰赫里",en:"Cheval Blanc Randheli",tier:4,tierName:"奢华",atoll:"诺努",price:16340,priceLabel:"¥16,340–37,640",price5:"5晚约 ¥81,700–188,200",rating:"TripAdvisor 4.9/5（350+条）；Google 4.7（164条）",snorkel:"弱",snorkelTxt:"弱–平均（证据冲突）：一来源称主岛无 house reef、浮潜需去 Spa 岛礁；另一来源称礁极佳。以需乘船去 Spa 岛为准",trans:"水飞约40分钟，仅此实用方式；共享水飞约 $1,085–1,910/成人往返（2024公布价）",transTags:["水飞"],meal:"BB 为基础，HB可加约 $280/人/天，无 AI",mealTags:["灵活"],tags:["大别墅带泳池","蜜月情侣","安静小岛"],pros:"LVMH 旗下，法式餐饮和服务天花板，45栋全带 12.5m 私人泳池，安静的北环礁。",rooms:"1卧水/泻湖别墅 220㎡，岛屿别墅同面积带花园/私人沙滩，Guerlain Spa 在独立岛上",fit:"LVMH服务/法式餐饮/设计控、安静北环礁、家庭",unfit:"以 house reef 为核心、想全包者"}
+];
+/* Klook 联盟追踪链接（按岛 id 挂载；链接原文不得改动） */
+var KLOOK_LINKS={
+1:"https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620883&k_site=https%3A%2F%2Fwww.klook.com%2Fhotels%2Fdetail%2F118392-bandos-maldives--one-way-transfer-free-for-stays-from-1st-may-till-30th-sept-2025-for-bookings-from-16-apr-2025%2F",
+9:"https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620884&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fhotels%2Fdetail%2F253306-niva-kuramathi-maldives%2F",
+10:"https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620885&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fhotels%2Fdetail%2F421407-kandima-maldives%2F",
+11:"https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620906&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fhotels%2Fdetail%2F504477-machchafushi-island-resort--spa-maldives-the-centara-collection%2F",
+13:"https://affiliate.klook.com/redirect?aid=146648&aff_adid=1620904&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fhotels%2Fdetail%2F689381-siyam-world-maldives--allinclusive%2F"
+};
+function klookBtnHTML(x){
+ if(!KLOOK_LINKS[x.id])return "";
+ return "<a class='klookBtn' target='_blank' rel='sponsored noopener noreferrer' href='"+KLOOK_LINKS[x.id]+"'>"+L("在 Klook 上订 ↗","Book on Klook ↗")+"</a>";
+}
+var $=function(id){return document.getElementById(id)};
+var focusBeforeDialog=null;
+
+/* ===== 中英双语 / Bilingual (ZH–EN) ===== */
+var LANG="zh";
+function L(zh,en){return LANG==="en"?en:zh;}
+var TIER_EN={"入门":"Entry","中档":"Mid-range","高端":"Premium","奢华":"Luxury"};
+var SNORKEL_EN={"极好":"Excellent","好":"Good","一般":"Average","弱":"Weak"};
+var ATOLL_EN={"北马累":"North Malé","南马累":"South Malé","北阿里":"North Ari","南阿里":"South Ari","拉维亚尼":"Lhaviyani","达鲁":"Dhaalu","达阿鲁":"Dhaalu","诺努":"Noonu","巴阿":"Baa","拉阿":"Raa","哈阿里":"Haa Alifu"};
+var TAG_EN={"第一次去":"First-timers","亲子家庭":"Families","蜜月情侣":"Honeymoon","浮潜优先":"Snorkelling first","全包省心":"All-inclusive ease","大别墅带泳池":"Big villas & pools","鲸鲨 / 蝠鲼":"Whale sharks & mantas","海底餐厅":"Underwater restaurant","成人专属":"Adults only","安静小岛":"Quiet small island","热闹大岛":"Lively big island"};
+function tierLabel(x){return LANG==="en"?(TIER_EN[x.tierName]||x.tierName):x.tierName;}
+function atollLabel(x){return (LANG==="en"?(ATOLL_EN[x.atoll]||x.atoll):x.atoll)+L("环礁"," Atoll");}
+function snorkelLabel(s){return LANG==="en"?(SNORKEL_EN[s]||s):s;}
+function tagLabel(t){return LANG==="en"?(TAG_EN[t]||t):t;}
+function ratingText(r){
+ var s=formatPriceText(r);
+ if(LANG!=="en")return s;
+ return s.replace(/条/g," reviews").replace(/样本极小/g,"tiny sample").replace(/样本小/g,"small sample").replace(/谨慎看/g,"treat with caution").replace(/来源：/g,"source: ").replace(/综合/g,"Overall");
+}
+var EN_FIELDS={
+1:{trans:"Speedboat 10–15 min, ~$94/person return",meal:"BB / HB / FB / AI available",snorkelTxt:"Good: one of the best house reefs in North Malé — blacktip reef sharks are regulars; enter straight from the beach",pros:"One of the closest good-reef islands to Malé: 220 rooms, great value, on the island soon after landing.",rooms:"Standard Beach Room 37.85㎡, Deluxe Beach Room 54㎡, Premium Beach Villa 109.7㎡",fit:"First Maldives trip, diving/snorkelling focus, families",unfit:"Those wanting quiet seclusion or luxury water villas"},
+2:{trans:"Speedboat 20 min, ~$185/person return",meal:"BB / HB / FB / AI; Dine-Around Premium AI also available",snorkelTxt:"Good: explore the house reef from shore or the water villas — sharks, rays and turtles; Banana Reef nearby",pros:"Water villas (from ~77㎡) without a seaplane; 282 rooms, plenty of choice for families and couples.",rooms:"Beach Villas, Deluxe Beach Pool Villas, Water Villas, Ocean Suites with pool",fit:"Families, couples, water-villa fans who skip the seaplane",unfit:"Those wanting a top-tier reef or a quiet small island"},
+3:{trans:"Speedboat 30 min; many packages include return transfers",meal:"Premium All-Inclusive (24h), 5 restaurants & 4 bars",snorkelTxt:"Good: rated Excellent/Very Good by multiple sources; enter straight from the beach; Lohis surf break on site",pros:"Rare in the entry tier: 24-hour all-inclusive, easy budgeting, plus a surf point.",rooms:"205 rooms; Garden/Beach Villas, Family Villas ~111㎡, Sunrise/Sunset Water Villas",fit:"All-inclusive fans, surfers, families",unfit:"Those wanting quiet snorkelling only, or who don't drink / don't want AI"},
+4:{trans:"Speedboat 55 min, ~$200–210/person return",meal:"FB / All-Inclusive Dine Around mainly",snorkelTxt:"Average: house reef is a ~10-min boat ride (free, daily boats) — not straight off the beach",pros:"Big island, lots going on: 284 rooms, sailing, diving and full family facilities — never boring on a long stay.",rooms:"Garden Rooms 50㎡, Beach Villas 56㎡, Jacuzzi Beach Villas 80㎡, Jacuzzi Water Villas 86㎡",fit:"Active travellers, families, sailing/diving",unfit:"Those whose top priority is reef-off-the-beach; those wary of a long speedboat ride"},
+5:{trans:"Seaplane 40 min ~$400/person return; or domestic flight 35 min + speedboat",meal:"BB / HB / FB / All-Inclusive Plus / Gold",snorkelTxt:"Excellent: one of the Maldives' best house reefs — two reef edges around the island, several beach entry points, plus a wreck snorkel site",pros:"A snorkelling fan's entry-tier pick: superb reef, big island, lots of sports. Note: entry-tier pricing only holds in low season.",rooms:"383–389 rooms; Garden/Beach Bungalows 54–66㎡, Sangu Water Villas, 9 Private Pool Villas",fit:"Diving/snorkelling devotees, active families",unfit:"Strict entry-tier budgets travelling in high season; late-arriving flights"},
+6:{trans:"Seaplane 25 min, daytime only",meal:"FB / All-Inclusive Plus / Dine Around AI",snorkelTxt:"Excellent: often called one of the Maldives' best reefs — enter from any stretch of beach; turtles, reef sharks and eagle rays are common. South Ari is whale-shark territory",pros:"Top-tier reef plus whale-shark area — outstanding snorkelling value.",rooms:"Beach Villas 55㎡, Romantic Beach Villas 65㎡ with jacuzzi, Romantic Water Villas 85㎡ (water-villa zone adults-only)",fit:"Couples putting snorkelling/diving first, whale-shark fans",unfit:"Families wanting kids in water villas; those wary of strong currents"},
+7:{trans:"Speedboat 45 min, ~$250–260/person return",meal:"BB / HB / FB / AI (Dine-Around AI)",snorkelTxt:"Average: limited live coral near shore; the highlight is mantas under the jetty lights at night",pros:"327-room big island with many restaurants and a 210 m pool — great for 5–7 nights; entry prices can still get you a large villa.",rooms:"Beach Pavilions 50㎡, Grand Beach Villas 80㎡, Grand Beach Pool Villas 91㎡, Grand Water Pool Villas 112㎡",fit:"Families/couples wanting a big island with lots of dining",unfit:"House-reef-first travellers; those who dislike big, busy islands"},
+8:{trans:"Speedboat 90 min ~$250/person return, or seaplane 25 min ~$405–482/person return",meal:"FB / Soft AI / AI",snorkelTxt:"Excellent: 1,600 m house reef, drop-off only ~20 m from shore, 7 entry points; blacktip/grey reef sharks, turtles and rays are common",pros:"Small 112-room island with the reef right off the beach — a reef-lover's value pick; the speedboat version stays in the entry tier.",rooms:"Beach Bungalows, Superior Beach Rooms, Water Villas 79㎡, Sunset Jacuzzi Water Villas, Water Suites with pool",fit:"Diving/snorkelling devotees, value-focused reef fans, couples",unfit:"Those wanting brand-new luxury polish; prone to seasickness (90-min speedboat)"},
+9:{trans:"Seaplane 20–25 min, or speedboat 75–90 min; seaplanes daytime only 06:00–15:30",meal:"B&B / HB / FB; AI min. 3 nights, Dine Around AI min. 4 nights, 9 à la carte restaurants",snorkelTxt:"Good: reef runs along the whole island, enter straight from the beach; green & hawksbill turtles year-round, reef sharks and rays common",pros:"348 villas and 11 room types — one of the biggest choice ranges, with a sandbank. Hard to go wrong on a first trip.",rooms:"Beach Villas 70㎡, Deluxe Water Villas 115㎡, Pool Water Villas 142㎡; rooms 70–310㎡, 113 with private pools",fit:"First-timers, couples/families wanting choice, dining variety and a sandbank",unfit:"Those wanting a small, quiet island; late arrivals (no night seaplane)"},
+10:{trans:"Seaplane ~40 min, or domestic flight 25–35 min + speedboat 15–20 min",meal:"B&B / Half Board Plus / Full Board Plus / Premium AI (min. 4 nights)",snorkelTxt:"Average: house reef is a 5-min boat ride (free daily boats); the shore reef is ordinary, the good spots need a boat",pros:"Young, energetic island: 270 rooms, plenty of restaurants and sports — great for lively couples and groups.",rooms:"Beach/Sky Studios 55㎡, Ocean Pool Villas 90–95㎡, Beach Pool Villas 105–125㎡",fit:"Active couples/families, groups",unfit:"Shore-snorkelling-first travellers; those wanting a small, quiet island"},
+11:{trans:"Seaplane ~25 min, daytime only 06:00–15:45; late arrivals can use domestic flight + speedboat",meal:"Ultimate / Premium All-Inclusive mainly, 3 restaurants",snorkelTxt:"Good: colourful house reef, plus a wreck dive site; turtles and tropical fish seen daily from villa decks and shore",pros:"True all-inclusive — no more reaching for your wallet; South Ari whale-shark/manta area; 112 water villas to choose from.",rooms:"Beach Suites / Deluxe Water Villas 86㎡, Family Water Villas 93㎡, Premium Sunset Water Pool Villas 110㎡",fit:"Couples/families wanting real AI in whale-shark/manta waters",unfit:"Late arrivals; those who won't use the AI value (e.g. non-drinkers)"},
+12:{trans:"Seaplane ~45 min, daytime only; ~$490–515/adult return",meal:"24h Premium All-Inclusive (Dine Around optional), 15 restaurants/bars",snorkelTxt:"Good: one of Noonu Atoll's best house reefs; turtles and reef sharks visible from water villas; clownfish garden",pros:"All 221 villas have private pools; 15 restaurants — food and big villas stand out in the mid-range tier.",rooms:"Deluxe Beach Villas 125㎡, Deluxe Beach Pool Villas 192㎡, Water Pool Villas 123㎡",fit:"Families + couples, big-island fans, foodies",unfit:"Mid-range budgets planning 5 nights in a water villa on AI; late arrivals"},
+13:{trans:"Seaplane 40–45 min, or domestic flight ~30 min + speedboat 10–15 min",meal:"WOW! Premium All-Inclusive (24h) mainly, 11–18 restaurants",snorkelTxt:"Good: 1.5 km house reef, 33 dive sites; slide villas are about fun — the best reef sections need a boat or guided trip",pros:"A rare water-park-style big island: slide water villas, go-karts, all-inclusive — kids and groups love it.",rooms:"475–499 villas, every type with a private pool; Pool Beach Villas from 80㎡, Water Pool Villas with slide from 81–84㎡",fit:"Families/active groups wanting AI + a water park",unfit:"Quiet honeymooners / snorkel-only couples; mid-range budgets wanting water villas"},
+14:{trans:"Seaplane ~25 min, daytime only; ~$475/adult return",meal:"Full Board Plus mainly; Premium AI upgrade ~+$130/person/day",snorkelTxt:"Good: reef drop-off just 20 m from the beach, walk-in entry; turtles/reef sharks/eagle rays and a resident octopus; whale-shark reserve sighting rate >70%",pros:"Only 76 villas — a small, refined new island: close reef, whale-shark area, peaceful. Made for serious snorkelling couples.",rooms:"Beach Villas 80㎡, Sunset Beach Pool Villas 160㎡, Water Villas 125㎡, Water Pool Villas 160㎡",fit:"Snorkellers/whale-shark chasers, couples wanting a small island",unfit:"Late arrivals; those wanting many restaurants or a big-resort feel"},
+15:{trans:"Seaplane 35 min $600/adult return; or domestic flight + speedboat 30 min $500/adult return",meal:"B&B / HB / FB / AI / Premium AI",snorkelTxt:"Good: house reef rated Outstanding, 2.6 km long; seasonal manta trips to Hanifaru Bay",pros:"New resort in the Baa biosphere atoll: long reef, manta-season advantage — great for nature and diving lovers.",rooms:"176 villas: Ocean View Studios, Beach Villas, Beach Pool Villas, Overwater Villas, Overwater Pool Villas",fit:"Nature/diving/manta lovers, families",unfit:"Late arrivals; those wanting cheap transfers"},
+16:{trans:"Domestic flight ~20 min + speedboat ~10 min; or seaplane ~25–35 min",meal:"B&B / HB / FB / AI; AI upgrade ~+$95/person/day",snorkelTxt:"Average: lagoon is for swimming rather than drop-off snorkelling; signature reef life needs a boat; highlight is whale-shark reserve trips",pros:"One of the Maldives' largest resorts (1.6 km, 462 villas) — a big-island value pick with easy whale-shark trips.",rooms:"Sun Villas 46㎡, Beach Villas 35㎡, Water Villas 73㎡, Lagoon Beach Pool Villas 117㎡; 16 room types",fit:"Families/big groups, whale-shark trips, big-island value",unfit:"House-reef purists; those wanting small and private"},
+17:{trans:"Seaplane ~30 min; or domestic flight 20 min + speedboat 15 min; seaplane ~$990/adult return",meal:"BB / HB / FB / AI all available; AI includes buffet + $40 credit per meal at 4 à la carte restaurants",snorkelTxt:"Weak: house reef is recovering, coral less vivid than other atolls; boat snorkelling is better; whale sharks by boat ~$200/person",pros:"All 128 villas have private pools and are huge (beach 215㎡, water 220㎡) — pick it for rooms and pools, not as a snorkelling island.",rooms:"Beach Villas 215㎡, Overwater Villas 220㎡, up to 790㎡ — all with private pools",fit:"Families/friends wanting a big pool villa + whale-shark trips",unfit:"Those whose top priority is shore snorkelling and coral"},
+18:{trans:"Seaplane ~25 min, ~$500/person return, daytime only",meal:"Platinum Plan AI only (no HB/BB): 4 restaurants, premium drinks, daily minibar, 3 excursions included",snorkelTxt:"Good: reef rated 8.8/Excellent, among the Maldives' best; 10 entry points, reef wall right off the beach; ~80% whale-shark success rate",pros:"Great snorkelling + true all-inclusive + whale-shark area — a veteran premium island strong on all three, very hassle-free.",rooms:"Beach Villas from 68㎡, Lagoon Villas 90㎡ with pool, Deluxe Water Villas 126㎡, Sunset Water Suites 182㎡",fit:"Snorkelling/whale-shark-first families and couples wanting one-price AI",unfit:"Those wanting an adults-only quiet vibe; those who prefer flexible HB/BB"},
+19:{trans:"Seaplane ~40 min, the only way; ~$475/person return, daytime only",meal:"All-Inclusive Plus; the 5.8 underwater restaurant is a paid extra",snorkelTxt:"Good: reef rated 8.0/Excellent; reef sharks, turtles and mantas are regulars; some coral bleaching recorded",pros:"Adults-only (15+) plus the 5.8 m underwater restaurant — honeymoon atmosphere and snorkelling together.",rooms:"90 adults-only villas; Ocean Villas 105㎡, Beach/Ocean Pool Villas 132㎡ with infinity pool",fit:"Adult couples/honeymooners, diving & manta fans, underwater-restaurant bucket-listers",unfit:"Families with children (strictly adults-only)"},
+20:{trans:"Luxury catamaran/speedboat ~35 min, runs around the clock — no seaplane needed",meal:"RESERVE All-Inclusive (premium): 5 restaurants, butler, daily minibar included",snorkelTxt:"Average-to-good: called one of South Malé's healthier house reefs, but coral is ordinary in practice and snorkellable stretches are short",pros:"No seaplane and late arrivals are fine; all 90 villas have pools, some water villas have slides straight into the lagoon.",rooms:"Earth Pool Villas 175–210㎡, Ocean Pool Suites 238㎡ — all with private pools",fit:"Those avoiding seaplanes, late-arriving flights, all-villa-pool + slide-villa fans",unfit:"Those putting house-reef coral quality first"},
+21:{trans:"Seaplane ~35 min, $710/adult return, daytime only",meal:"BB / HB / FB / AI available; Club includes breakfast, afternoon tea and aperitifs; HB is Dine-Around dinner",snorkelTxt:"Good: strong house reef + manta sanctuary; the lagoon is a juvenile manta feeding ground (May–Nov)",pros:"All 81 villas have pools; clear manta-season edge (May–Nov); IHG-member friendly.",rooms:"Beach/Lagoon/Overwater types; two-storey Lagoon Villas with infinity pool — all with private pools",fit:"Manta-season families/couples, IHG members",unfit:"Budgets at the tier floor who won't upgrade from BB"},
+22:{trans:"Speedboat ~55 min (around the clock); or seaplane ~15 min (daytime only)",meal:"BB / HB / FB / AI all sold (mainly BB + AI)",snorkelTxt:"Good: rated a Great House Reef; octopus, reef sharks, turtles, hawksbills, Napoleon wrasse and rays all reported; one side of the island is no-snorkel",pros:"All 67 villas have infinity pools + rooftop terraces, strong design, yet close to Malé with a speedboat option for late arrivals.",rooms:"Water/Beach Villas 110㎡ indoors, 351㎡ total; 7×3.5 m pools — all with private infinity pool + rooftop terrace",fit:"Design lovers, couples wanting a big villa + rooftop terrace near Malé",unfit:"Budget-sensitive travellers (transfers extra and pricey)"},
+23:{trans:"Seaplane ~45 min ~$485/person return; or domestic flight 30 min + speedboat 20 min",meal:"Premium All-Inclusive (Dine Around, 5 restaurants); H2O underwater restaurant not included",snorkelTxt:"Average: enter the water from your villa, but the main house reef needs a short boat ride; AI includes one guided snorkel trip",pros:"Adults-only (16+); 99 of 109 villas are overwater, with slide villas + the H2O underwater restaurant — honeymoon fun concentrated.",rooms:"Lagoon Villas 55㎡, Aqua Suites with slide 65㎡, Aqua Suites with pool 80㎡",fit:"Adult couples/honeymooners wanting a slide water villa + underwater restaurant",unfit:"Travellers with children; shore-reef-direct priority"},
+24:{trans:"Seaplane ~75 min direct $665/adult return; or domestic flight 50 min + speedboat $444/adult return",meal:"BB / HB / FB / White Platinum AI",snorkelTxt:"Good: dual house-reef system; called one of North Maldives' best house reefs by multiple sources, with varied reef zones",pros:"Far-north quiet, huge villas, dual reefs — for serious snorkelling and long stays. The trade-off is the longest journey (~1.5 h).",rooms:"103 villas; two-bedroom Family Beach Residences 500㎡+, most premium types with private pools",fit:"Families and long-stay guests wanting far-north quiet + huge villas + serious snorkelling/diving",unfit:"Those who dread long transfers"},
+25:{trans:"Seaplane ~35 min $850/adult return; late arrivals can use domestic flight + short speedboat",meal:"BB / HB / FB / Dine Around AI available, 7 restaurants",snorkelTxt:"Good (some disagreement): reef wraps the island, Reef Water Villas step straight down to it; turtles, eagle rays and several shark species common; a few sources rate the reef lower — noted as disputed",pros:"All 67 villas have pools; Reef villas step down the ladder into the reef; Baa manta-season advantage too.",rooms:"Overwater Pool Villas 220㎡, Reef Overwater Pool Villas 220㎡, Beach Pool Villas 470㎡ total",fit:"Manta-season families; snorkellers wanting ladder-direct reef access",unfit:"Budgets below the middle of the premium tier"},
+26:{trans:"Seaplane ~40 min ~$595/person return; or domestic flight + speedboat ~$505/person return",meal:"Premium All-Inclusive only: 7 dine-around restaurants, premium drinks included",snorkelTxt:"Average-to-good: reef 7.0/Very Good, above the Maldives average; blacktip reef sharks and eagle rays common; highlight is Hanifaru Bay mantas, 45 min by boat (Jun–Nov)",pros:"AI-only with 7 restaurants to roam, a big kids' club — foodies and families with kids relax here.",rooms:"150 villas; Beach Villas 88㎡, Ocean Villas 93㎡ with glass floor, Sunset Pool Beach Villas 139㎡, two-storey Ocean Suites 158㎡ with butler",fit:"Families (big kids' club), foodies, manta-season travellers",unfit:"Couples wanting a child-free, just-the-two-of-us vibe"},
+27:{trans:"Seaplane ~30 min, daytime only; shared return ~$1,300/adult (low season ~$950)",meal:"BB base; upgrades to HB / FB / Soneva Unlimited (~$1,250/adult/night)",snorkelTxt:"Good: a thriving house reef right off the villas; boat trips to Hanifaru Bay for seasonal mantas",pros:"The barefoot-luxury icon: butler service, water Reserves with slides and private pools, the strongest back-to-nature feel.",rooms:"1-Bedroom Water Reserves 585㎡, 2-Bedroom 857㎡ — with slide and private pool",fit:"Eco-luxury seekers, families/honeymooners, manta season, barefoot-luxury fans",unfit:"Budget-sensitive travellers; those wanting AI ease; late arrivals needing a next-day seaplane"},
+28:{trans:"Seaplane 35–40 min + 3-min speedboat, daytime only; late arrivals overnight at Kuda Huraa and transfer next day",meal:"BB base; HB / FB available, no standard AI",snorkelTxt:"Weak: house reef is minimal — near shore is mostly artificial coral frames; the highlight is Manta-on-Call boat trips to Hanifaru Bay",pros:"Four Seasons service plus marine research and an Ayurveda spa; all 103 villas have pools — solid for kids and manta trips. Don't pick it for shore snorkelling.",rooms:"Premier Beach Pool Bungalows 77㎡, Beach Pool Villas 137㎡, Water Villas (renovated 2019) — all with private pools",fit:"Families, marine-research/manta fans, brand-reliability-first travellers",unfit:"Those whose core plan is daily step-in snorkelling"},
+29:{trans:"Seaplane ~30 min mainly; late arrivals: domestic flight 20 min + speedboat 30 min",meal:"HB is the common package; BB and FB also available, no standard AI",snorkelTxt:"Good (with caveats): house reef only ~50 m off the beach and 1,000 m+ long; another source calls it patchy; South Ari is famous for year-round whale-shark boat diving",pros:"Two-island resort + Ithaa underwater restaurant + The Muraka underwater residence — a one-of-a-kind experience.",rooms:"Overwater Villas from 86㎡, Deluxe Beach Pool Villas 300㎡, 3-Bedroom Beach Suites 668㎡, The Muraka ~550㎡",fit:"Underwater-restaurant, whale-shark, two-island and adult-honeymoon travellers",unfit:"Those wanting daily walk-in snorkelling only, or wary of high dining/seaplane extras"},
+30:{trans:"Luxury yacht ~35–45 min, runs 24h — no seaplane; ~$960/adult return (plus taxes)",meal:"BB / HB / FB, no AI; HB ~+$128/person/day, FB ~+$220/person/day",snorkelTxt:"Good: reef wraps ~80% of the island, turtles common; some reviews say good but not top-tier versus remote atolls",pros:"All 119 villas have pools, from 234㎡; 24h yacht transfers — late arrivals and early departures are stress-free; lots of dining choice.",rooms:"King Beach Villas from 234㎡, King Reef Villas 279㎡, King Overwater Villas 283㎡, 3-Bedroom Overwater Villas 1,113㎡",fit:"Late/early flights avoiding seaplane waits, dining variety, big-villa families/celebrations",unfit:"Those wanting pristine remote-atoll reef or all-inclusive"},
+31:{trans:"Seaplane 40–45 min mainly; alternative domestic flight 35 min + speedboat 15 min; seaplane ~$1,340/adult return",meal:"BB / HB, no AI; HB ~+$150/person/day",snorkelTxt:"Average: fine for leisurely snorkelling (clownfish, reef fish, rays) but not a standout; the highlight is Raa Atoll boat diving",pros:"Art-immersive theme; all 73 villas have pools and a butler — refined stays, very photogenic.",rooms:"Overwater Pool Villas 100㎡, Luxury Beach Pool Villas 117㎡ — all with private pools",fit:"Art/design lovers, families, refined stays who don't mind boat diving",unfit:"House-reef-first travellers; those wanting all-inclusive"},
+32:{trans:"Seaplane ~40–45 min; ~$870/adult return",meal:"BB / HB / FB, no traditional AI; HB is breakfast + 3-course dinner",snorkelTxt:"Average (conflicting evidence): one source says Outstanding, another says no reef off the beach and the best snorkelling needs a short boat trip — verdict: weak from shore, good by boat",pros:"St. Regis butler service + iconic architecture; all 77 villas have pools — strong honeymoon and celebration ceremony feel.",rooms:"Garden Villas from 150㎡, Beach/Overwater Villas 182㎡, largest estate 1,540㎡ — all with private pools",fit:"Brand butler service, architecture, honeymoon/celebration travellers",unfit:"Shore-snorkelling-only travellers; those minding a 45-min daytime-only seaplane"},
+33:{trans:"Speedboat ~45 min, 24h on demand, ~$1,027/adult return; alternative seaplane 10–15 min ~$1,800/person return",meal:"BB / HB / FB, no AI; HB ~+$150/person/day",snorkelTxt:"Average: reef 6.4/10 — a 'Good House Reef' but on a man-made island; reef wall sits off the water villas, limited near the beach; boat trips to Banana Reef etc.",pros:"24h speedboat + butler + the Fari Marina dining scene — the most hassle-free top-luxury island for late/early flights.",rooms:"~100 villas, all with pool + butler; Lagoon/Ocean/Beach Pool Villas from 150–155㎡, 4-Bedroom Estate 1,500㎡",fit:"Late/early flights, big pool villa + butler + dining scene, families",unfit:"Those wanting a natural-island feel / top house reef, or all-inclusive"},
+34:{trans:"Luxury speedboat 45–55 min mainly, ~$1,100/person return; alternative seaplane 10–15 min",meal:"BB / HB / FB, no AI; HB ~+$140/person/day",snorkelTxt:"Average-to-good: one source says vivid and easy to reach, another says the house reef needs a 10–15 min boat ride; coral conservation programme on site",pros:"Architecture, art and food all deliver, plus Fari Marina to wander — the strongest young-luxury vibe in its class.",rooms:"Studios 60㎡ (no pool), 1-Bedroom Water/Beach Pool Villas 170–240㎡, 2-Bedroom 405–600㎡, Beach House 1,800㎡",fit:"Architecture/art/food lovers, Fari Marina explorers, couples/families",unfit:"Those wanting a traditional thatch/jungle feel, all-inclusive, or step-in snorkelling only"},
+35:{trans:"Seaplane 30–35 min; domestic-flight alternative for late arrivals",meal:"BB / HB / FB common; SEA underwater restaurant charged separately",snorkelTxt:"Good: called one of the Maldives' easiest and most rewarding snorkels; the best stretch runs from the jetty to the overwater spa — big coral gardens, turtles/eagle rays common",pros:"Great snorkelling + SEA underwater restaurant + SKY observatory stargazing — a hard-to-replace trio; all 80 villas have pools.",rooms:"Beach Pool Villas ~258㎡, Overwater Pool Villas ~258–267㎡ with glass-bottom tub/flooring and private infinity pools",fit:"Snorkelling/diving + underwater restaurant + stargazing in one, honeymooners, families",unfit:"Those wanting the cheapest entry price, or wary of high dining extras"},
+36:{trans:"Seaplane ~40 min, effectively the only option; shared seaplane ~$1,085–1,910/adult return (2024 published rates)",meal:"BB base, HB add-on ~$280/person/day, no AI",snorkelTxt:"Weak–average (conflicting evidence): one source says the main island has no house reef and snorkelling goes to the Spa island reef; another rates the reef excellent — plan on boat trips to the Spa island",pros:"LVMH-owned: a ceiling for French dining and service; all 45 villas have 12.5 m private pools, in a quiet northern atoll.",rooms:"1-Bedroom Water/Lagoon Villas 220㎡, Island Villas same size with garden/private beach; Guerlain Spa on its own island",fit:"LVMH service/French dining/design fans, quiet northern atoll, families",unfit:"House-reef-centred travellers; those wanting all-inclusive"}
+};
+function F(x,field){
+ if(LANG==="en"&&EN_FIELDS[x.id]&&EN_FIELDS[x.id][field])return EN_FIELDS[x.id][field];
+ return x[field];
+}
+function priceLabelText(x){
+ var s=formatPriceText(x.priceLabel);
+ if(LANG!=="en")return s;
+ return s.replace(/（淡季）/g," (low season)").replace(/淡季/g,"low season").replace(/约 /g,"~ ").replace(/ 起/g," from");
+}
+function priceNoteText(){return LANG==="en"?"Prices are indicative ranges — please confirm with a written quote from the agent / resort before booking":AGENCY_CONFIG.priceNote;}
+function renovationNoteText(){return LANG==="en"?"Renovated and reopened in November 2026":AGENCY_CONFIG.renovationNote;}
+function priceRefNoteText(){return LANG==="en"?"Reference date for all data: 6 Nov 2026 (carried over from the source data); prices are not verified island-by-island — indicative only, final quote prevails.":PRICE_REFERENCE_NOTE;}
+function weatherText(){return LANG==="en"?"Dry season Nov–Apr is best (Dec–Mar most reliable); wet season May–Oct brings more showers and lower prices; 27–31°C year-round. Seaplanes fly daytime only — for late arrivals, prefer 24h speedboat/yacht islands.":WEATHER;}
+function demoHintText(){return "这是演示版，不会提交真实留资。This is a demo version — no real enquiry will be submitted。";}
+
+function rateReady(){return typeof AGENCY_CONFIG.usdRate==="number" && Number.isFinite(AGENCY_CONFIG.usdRate) && AGENCY_CONFIG.usdRate>0;}
+var displayCurrency=AGENCY_CONFIG.currency==="USD" && rateReady()?"USD":"CNY";
+function formatMoney(amount,source,target){
+ target=target||displayCurrency;
+ if(source!==target){if(!rateReady())return formatMoney(amount,source,source);amount=source==="CNY"?amount/AGENCY_CONFIG.usdRate:amount*AGENCY_CONFIG.usdRate;}
+ return AGENCY_CONFIG.symbols[target]+amount.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:target==="USD"?2:0});
+}
+function formatPriceText(text){
+ return String(text).replace(/([\u00a5\uffe5\u0024])\s*([\d,]+(?:\.\d+)?)(?:\s*([–—-])\s*([\u00a5\uffe5\u0024])?\s*([\d,]+(?:\.\d+)?))?/g,function(all,s,a,d,s2,b){
+  var source=s==="\u0024"?"USD":"CNY";
+  return formatMoney(Number(a.replace(/,/g,"")),source)+(b?d+formatMoney(Number(b.replace(/,/g,"")),s2?(s2==="\u0024"?"USD":"CNY"):source):"");
+ });
+}
+// 原始参考价与套餐数字不变；每晚参考价乘五仅为预算估算，包含项以原记录及最终报价为准。
+var packageIds=[1,2,3,4,6,7,8,9,10,11,14,16,18,20,24,25,26,35];
+function fiveNightText(x){
+ var nums=x.priceLabel.match(/[\d,]+(?:\.\d+)?/g)||[];
+ var amounts=nums.map(function(n){return formatMoney(Number(n.replace(/,/g,""))*5,"CNY");});
+ var original=x.price5;
+ var qualifier=(x.priceLabel.indexOf("起")!==-1 || /起[）)]|\s起/.test(original))?" 起":"";
+ var season=(x.priceLabel.indexOf("淡季")!==-1 || original.indexOf("淡季")!==-1)?L("淡季参考","low-season guide"):L("参考","guide");
+ var estimate=L("五晚参考预算：约 ","5-night guide budget: ~ ")+amounts.join("–")+(LANG==="en"?(qualifier?" from":"")+" ("+season+"; estimated as nightly guide rate ×5 — inclusions vary, the original record below prevails; unlisted items TBC)":qualifier+"（"+season+"；按每晚参考价×5 估算，包含项可能不同，以下原记录为准，未注明项须确认）");
+ var label=packageIds.indexOf(x.id)>=0?L("原套餐价（包含项按原记录；未注明项待确认，税费口径须复核）","Original package price (inclusions per the original record; unlisted items TBC, tax basis to re-check)"):L("原参考价（包含项未注明部分待确认）","Original guide price (unlisted inclusions TBC)");
+ if(x.id===1) label=L("原套餐价（旧记录含 HB、快艇及绿税；绿税按现行配置重新确认，不代表当前含税报价）","Original package price (old record included HB, speedboat & green tax; green tax re-confirmed at current settings — not a current tax-inclusive quote)");
+ if(x.id===17) label=L("原参考价（其中 4 晚 HB 含接送为独立套餐价）","Original guide price (the 4-night HB with transfers inside it is a separate package price)");
+ return estimate+L("；","; ")+label+L("：",": ")+(LANG==="en"?enPrice5(x):formatPriceText(original));
+}
+function validLeadWhatsApp(value){
+ var raw=String(value||"").trim();
+ if(!/^\+?[0-9 ()-]+$/.test(raw))return false;
+ var digits=raw.replace(/[+ ()-]/g,"");
+ // 国际区号最多三位；仅填区号不能满足至少七位的要求。
+ return /^\d{7,15}$/.test(digits) && !/^0+$/.test(digits) && (raw[0]!=="+" || /^[1-9]/.test(digits));
+}
+function validWhatsApp(){return /^[1-9]\d{6,14}$/.test(String(AGENCY_CONFIG.whatsapp||""));}
+function validPhone(){return /^\+?[\d ()-]{7,24}$/.test(String(AGENCY_CONFIG.phone||"")) && /\d{7,15}/.test(String(AGENCY_CONFIG.phone).replace(/\D/g,""));}
+function contactLinks(x){
+ var links=[];
+ if(validWhatsApp()) links.push("<a class='btn' target='_blank' rel='noopener noreferrer' href='https://wa.me/"+AGENCY_CONFIG.whatsapp+"?text="+encodeURIComponent(L("您好，我想咨询 ","Hi, I'd like a quote for ")+x.en+"（"+x.cn+"）"+L("的报价。","."))+"'>"+L("WhatsApp 咨询","WhatsApp us")+"</a>");
+ if(validPhone()) links.push("<a class='btn' href='tel:"+String(AGENCY_CONFIG.phone).replace(/[^+\d]/g,"")+"'>"+L("电话咨询","Call us")+"</a>");
+ return links.length?"<div class='chips'>"+links.join("")+"</div>":"";
+}
+function updateCurrencyNotes(){
+ $("currencySelect").value=displayCurrency;
+ $("currencySelect").querySelector('[value="USD"]').disabled=!rateReady();
+ $("currencyWarning").hidden=true;
+ $("currencyWarning").textContent="";
+ $("metaCurrencyNote").textContent=L("显示币种：","Display currency: ")+displayCurrency+(rateReady()?L("（1 USD = "," (1 USD = ")+AGENCY_CONFIG.usdRate+" CNY）":L("（上岛交通与税费按美元原币标注）"," (transfers & taxes shown in original USD)"));
+ var tax=AGENCY_CONFIG.tax;
+ $("taxNote").textContent=L("总价 = 国际机票 + 上岛交通（快艇约 ","Total = international flights + transfers (speedboat ~ ")+formatMoney(94,"USD")+"–"+formatMoney(260,"USD")+L("/人、水飞约 ","/person, seaplane ~ ")+formatMoney(400,"USD")+"–"+formatMoney(1340,"USD")+L("/人往返）+ 房费 × 晚数 + 适用税费 + 绿税 + 出海 / 餐饮升级。绿税 ","/person return) + room rate × nights + applicable taxes + green tax + excursions / dining upgrades. Green tax ")+formatMoney(tax.greenUSD,"USD","USD")+L("/人/计税住宿日（自 ","/person/taxable night (since ")+tax.greenEffective+L(" 起）；TGST "," ); TGST ")+(tax.tgstRate*100)+"%"+L("（自 "," (since ")+tax.tgstEffective+L(" 起）。五晚参考预算可能已包含餐食、接送或税费，具体包含项按各岛原记录及最终报价确认；套餐不得重复加已含费用。"," ). 5-night guide budgets may already include meals, transfers or taxes — inclusions follow each island's original record and the final quote; never double-add items a package already includes.");
+ $("taxExample").textContent=L("示例：2 人 × 5 个计税住宿日的绿税 = ","Example: green tax for 2 guests × 5 taxable nights = ")+formatMoney(2*5*tax.greenUSD,"USD")+L("。TGST 按适用计税基数计算；原报价是否含税须确认，本页不自动生成含税总价。",". TGST applies to the taxable base; whether an original quote includes tax must be confirmed — this page does not auto-generate a tax-inclusive total.");
+}
+
+function tierClass(t){return "t"+t}
+function escapeHTML(v){
+ return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+ });
+}
+function getPros(x){
+ return F(x,"pros")+(x.id===6?" "+renovationNoteText():"");
+}
+function enPrice5(x){
+ var s=formatPriceText(x.price5);
+ return s.replace(/，/g,", ").replace(/、/g,", ").replace(/HB入门/g,"HB entry").replace(/接送/g,"transfers").replace(/2人/g,"2 guests").replace(/晚/g," nights").replace(/5 nights约 /g,"5 nights ~ ").replace(/5晚约 /g,"5 nights ~ ").replace(/（/g," (").replace(/）/g,")").replace(/；/g,"; ").replace(/含/g,"incl. ").replace(/另计/g,"extra").replace(/未含接送/g,"transfers not included").replace(/接送已含/g,"transfers included").replace(/起/g," from").replace(/淡季/g,"low season").replace(/旺季约 /g,"high season ~ ").replace(/会超入门档/g," — over the entry tier").replace(/仅淡季/g,"low season only").replace(/含水飞/g,"incl. seaplane").replace(/含国内航班/g,"incl. domestic flight").replace(/入门房型/g,"entry room type").replace(/入门/g,"entry").replace(/分房型/g,"by room type").replace(/按水屋计/g,"based on water villas").replace(/按泳池别墅计/g,"based on pool villas").replace(/按水屋\+水飞\+HB计/g,"water villa + seaplane + HB").replace(/沙滩别墅/g,"Beach Villa").replace(/泳池海滩别墅/g,"Pool Beach Villa").replace(/水屋带滑梯超档/g,"slide water villas over tier").replace(/水屋AI会超档/g,"water-villa AI over tier").replace(/水屋/g,"water villa").replace(/升级/g,"upgrade").replace(/实查/g,"checked").replace(/快艇/g,"speedboat").replace(/水飞/g,"seaplane").replace(/绿税/g,"green tax");
+}
+function render(){
+ var q=$("q").value.trim().toLowerCase(), tier=$("fTier").value, sn=$("fSnorkel").value,
+     tr=$("fTrans").value, tg=$("fTag").value, ml=$("fMeal").value, sort=$("fSort").value;
+ var list=ISLANDS.filter(function(x){
+  if(tier && String(x.tier)!==tier) return false;
+  if(sn && x.snorkel!==sn) return false;
+  if(tr && x.transTags.indexOf(tr)<0) return false;
+  if(tg && x.tags.indexOf(tg)<0) return false;
+  if(ml && x.mealTags.indexOf(ml)<0) return false;
+  if(q){
+   var hay=(x.cn+" "+x.en+" "+(x.aliases?x.aliases.join(" "):"")+" "+x.atoll+" "+(ATOLL_EN[x.atoll]||"")+" "+x.tags.join(" ")+" "+x.tags.map(function(t){return TAG_EN[t]||t}).join(" ")+" "+x.fit+" "+x.snorkelTxt+" "+(EN_FIELDS[x.id]?(EN_FIELDS[x.id].pros+" "+EN_FIELDS[x.id].fit+" "+EN_FIELDS[x.id].snorkelTxt):"")).toLowerCase();
+   if(hay.indexOf(q)<0) return false;
+  }
+  return true;
+ });
+ if(sort==="priceAsc") list.sort(function(a,b){return a.price-b.price});
+ if(sort==="priceDesc") list.sort(function(a,b){return b.price-a.price});
+ $("count").innerHTML=L("找到 <b>","<b>")+list.length+"</b>"+L(" 个岛 <span style='font-weight:400;color:var(--muted);font-size:13px'>/ 共 "," islands <span style='font-weight:400;color:var(--muted);font-size:13px'>/ of ")+ISLANDS.length+L(" 个度假岛</span>"," resort islands</span>");
+ $("empty").hidden=list.length>0;
+ $("grid").innerHTML=list.map(function(x){
+  var nameMain=LANG==="en"?x.en:x.cn, nameSub=LANG==="en"?x.cn:x.en;
+  return "<article class='card'><div><span class='badge "+tierClass(x.tier)+"'>"+escapeHTML(tierLabel(x))+"</span> <span class='kv'>"+escapeHTML(atollLabel(x))+"</span></div>"
+   +"<h3>"+escapeHTML(nameMain)+" <span class='en'>"+escapeHTML(nameSub)+"</span></h3>"
+   +"<div class='price'>"+escapeHTML(priceLabelText(x))+" <small>"+L("/晚 · 2人 · 参考价","/night · 2 guests · guide price")+"</small></div>"
+   +"<div class='kv'>⭐ <b>"+L("评分","Rating")+"</b> "+escapeHTML(ratingText(x.rating))+"</div>"
+   +"<div class='kv'>🤿 <b>"+L("浮潜 ","Snorkelling: ")+escapeHTML(snorkelLabel(x.snorkel))+"</b> · 🚤 "+escapeHTML(formatPriceText(F(x,"trans")))+"</div>"
+   +"<div class='kv'>🍽️ "+escapeHTML(formatPriceText(F(x,"meal")))+"</div>"
+   +"<p style='margin:2px 0;font-size:14px'>"+escapeHTML(formatPriceText(getPros(x)))+"</p>"
+   +"<div class='tags'>"+x.tags.map(function(t){return "<span class='tag'>"+escapeHTML(tagLabel(t))+"</span>"}).join("")+"</div>"
+   +"<button class='detailBtn' type='button' onclick='openDetail("+x.id+")'>"+L("查看详情 →","View details →")+"</button>"
+   +klookBtnHTML(x)+"</article>";
+ }).join("");
+ // 手动修改标签下拉框时，快捷标签外观也同步，且绝不修改交通下拉框。
+ document.querySelectorAll(".chip").forEach(function(c){
+  var active=c.dataset.tag===tg;
+  c.classList.toggle("on",active);
+  c.setAttribute("aria-pressed",String(active));
+ });
+}
+function applyAgencyConfig(){
+ var brand=String(AGENCY_CONFIG.brand||"").trim();
+ document.title=(brand?brand+"｜":"")+L("马尔代夫选岛 · ","Maldives Island Finder · ")+ISLANDS.length+L(" 个度假岛"," resort islands");
+ $("headerBrand").textContent=brand;
+ $("headerBrand").hidden=!brand;
+ $("footerBrand").textContent=brand;
+ $("metaPriceNote").textContent=priceNoteText();
+ updateCurrencyNotes();
+ $("footerRenovation").textContent=L("维拉曼多：","Vilamendhoo: ")+renovationNoteText();
+ $("footerValidity").textContent=" "+priceRefNoteText();
+ var contact=[];
+ if(AGENCY_CONFIG.phone) contact.push(L("电话：","Phone: ")+AGENCY_CONFIG.phone);
+ if(AGENCY_CONFIG.whatsapp) contact.push("WhatsApp"+L("：",": ")+AGENCY_CONFIG.whatsapp);
+ $("footerContact").textContent=contact.length?((brand?" · ":"")+contact.join(" · ")):"";
+ $("footerPriceNote").textContent=((brand||contact.length)?" · ":"")+priceNoteText();
+ var logo=$("agencyLogo");
+ if(/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(AGENCY_CONFIG.logo)){logo.src=AGENCY_CONFIG.logo;logo.alt=(brand||"机构")+" Logo";logo.hidden=false;}
+ else{logo.hidden=true;logo.removeAttribute("src");}
+}
+function openDetail(id){
+ var x=ISLANDS.filter(function(i){return i.id===id})[0];if(!x)return;
+ var brand=String(AGENCY_CONFIG.brand||"").trim();
+ var dispName=LANG==="en"?x.en:x.cn, altName=LANG==="en"?x.cn:x.en;
+ var leadHeading=brand?L("向 ","Ask ")+escapeHTML(brand)+L(" 咨询 "," about ")+escapeHTML(dispName):L("咨询 ","Get a quote for ")+escapeHTML(dispName)+L(" 报价","");
+ var leadIntro=L("留下联系方式与出行月份，由","Leave your contact details and travel month, and ")+(brand?" "+escapeHTML(brand)+" ":""+L("旅行顾问","our travel advisor"))+L("与您确认报价。这不是直接预订。"," will confirm a quote with you. This is not a direct booking.");
+ var submitLabel=brand?L("提交给 ","Send to ")+escapeHTML(brand):L("提交咨询","Send enquiry");
+ var demoHintHTML="<p id='leadDemoHint' class='lead-demo' role='status'>"+demoHintText()+"</p>";
+ focusBeforeDialog=document.activeElement;
+ $("sheet").innerHTML="<button class='btn close' type='button' onclick='closeDetail()'>✕ "+L("关闭","Close")+"</button>"
+  +"<span class='badge "+tierClass(x.tier)+"'>"+escapeHTML(tierLabel(x))+L("档","")+"</span> <span class='kv'>"+escapeHTML(atollLabel(x))+"</span>"
+  +"<h2 id='detailTitle'>"+escapeHTML(dispName)+"</h2><div class='en'>"+escapeHTML(altName)+"</div>"
+  +"<div class='price' style='margin-top:8px'>"+escapeHTML(priceLabelText(x))+" <small>"+L("/晚 · 2人","/night · 2 guests")+"</small></div>"
+  +"<div class='kv'>"+escapeHTML(fiveNightText(x))+" · "+escapeHTML(priceNoteText())+"</div>"
+  +"<div class='kv'>"+escapeHTML(priceRefNoteText())+"</div>"
+  +"<div class='dgrid'>"
+  +"<div class='ditem'><h4>✨ "+L("优势","Highlights")+"</h4><p>"+escapeHTML(formatPriceText(getPros(x)))+"</p></div>"
+  +"<div class='ditem'><h4>🏠 "+L("房型亮点","Rooms")+"</h4><p>"+escapeHTML(formatPriceText(F(x,"rooms")))+"</p></div>"
+  +"<div class='ditem'><h4>🚤 "+L("交通","Transfers")+"</h4><p>"+escapeHTML(formatPriceText(F(x,"trans")))+"</p></div>"
+  +"<div class='ditem'><h4>🌦️ "+L("天气（马代通用）","Weather (Maldives-wide)")+"</h4><p>"+escapeHTML(weatherText())+"</p></div>"
+  +"<div class='ditem'><h4>🍽️ "+L("饮食 · 餐型","Dining · Meal plan")+"</h4><p>"+escapeHTML(formatPriceText(F(x,"meal")))+L("。餐厅名称/数量仅少数岛已核实，此处不编造，未列出的请以官网为准。",". Restaurant names/counts are verified for only a few islands and are never invented here — check the resort's official site for anything unlisted.")+"</p></div>"
+  +"<div class='ditem'><h4>🤿 "+L("浮潜","Snorkelling")+"</h4><p><b>"+escapeHTML(snorkelLabel(x.snorkel))+L("：",": ")+"</b>"+escapeHTML(formatPriceText(F(x,"snorkelTxt")))+"</p></div>"
+  +"<div class='ditem'><h4>✅ "+L("适合","Best for")+"</h4><p>"+escapeHTML(formatPriceText(F(x,"fit")))+"</p></div>"
+  +"<div class='ditem'><h4>⚠️ "+L("不适合","Not ideal for")+"</h4><p>"+escapeHTML(formatPriceText(F(x,"unfit")))+"</p></div>"
+  +"<div class='ditem' style='grid-column:1/-1'><h4>⭐ "+L("评分 · 资料参考日期 2026-11-06","Ratings · data reference date 2026-11-06")+"</h4><p>"+escapeHTML(ratingText(x.rating))+"</p></div>"
+  +"</div><p class='meta'>"+L("标签：","Tags: ")+x.tags.map(function(t){return escapeHTML(tagLabel(t))}).join(" · ")+"</p>"
+  +(KLOOK_LINKS[x.id]?"<div style='margin-top:10px'>"+klookBtnHTML(x)+"</div>":"")
+  +"<section class='lead-block' aria-labelledby='leadHeading'>"
+  +"<h3 id='leadHeading'>"+leadHeading+"</h3>"
+  +"<p>"+leadIntro+"</p>"
+  +demoHintHTML
+  +contactLinks(x)
+  +"<form id='leadForm' class='lead-form'>"
+  +"<input type='hidden' name='island_id' value='"+x.id+"'>"
+  +"<input type='hidden' name='island_name' value='"+escapeHTML(x.cn)+"'>"
+  +"<div class='lead-fields'>"
+  +"<label>"+L("姓名（必填）","Name (required)")+"<input name='name' type='text' autocomplete='name' required maxlength='100'></label>"
+  +"<label>"+L("出行月份（必填）","Travel month (required)")+"<input name='travel_month' type='month' required></label>"
+  +"<label>"+L("邮箱（与 WhatsApp 至少填一项）","Email (email or WhatsApp — at least one)")+"<input id='leadEmail' name='email' type='email' autocomplete='email' maxlength='200'></label>"
+  +"<label>"+L("WhatsApp（与邮箱至少填一项）","WhatsApp (email or WhatsApp — at least one)")+"<input id='leadWhatsApp' name='whatsapp' type='tel' autocomplete='tel' maxlength='80'></label>"
+  +"</div>"
+  +"<label>"+L("备注（选填）","Notes (optional)")+"<textarea name='notes' rows='3' maxlength='2000' placeholder='"+L("人数、预计晚数、偏好的房型等","Guests, nights, preferred room type…")+"'></textarea></label>"
+  +"<button type='submit' id='leadSubmit' class='lead-submit'>"+submitLabel+"</button>"
+  +"<p id='leadError' class='lead-error' role='alert' hidden></p>"
+  +"<div id='leadSuccess' class='lead-success' role='status' hidden></div>"
+  +"</form></section>";
+ $("overlay").classList.add("open");
+ document.body.style.overflow="hidden";
+ $("sheet").scrollTop=0;
+ $("sheet").querySelector(".close").focus();
+ $("leadForm").addEventListener("submit",submitLead);
+ $("leadWhatsApp").addEventListener("input",function(){
+  var err=$("leadError"), value=this.value.trim();
+  if(value && !validLeadWhatsApp(value)){
+   err.textContent=L("WhatsApp 号码格式不正确：请输入 7–15 位数字，可带开头的 + 国家码及空格、连字符、括号。","Invalid WhatsApp number: enter 7–15 digits, optionally with a leading + country code, spaces, hyphens or brackets.");
+   err.hidden=false;
+  }else{
+   err.textContent="";err.hidden=true;
+  }
+ });
+}
+async function submitLead(e){
+ e.preventDefault();
+ var form=e.currentTarget;
+ var btn=$("leadSubmit"), err=$("leadError"), success=$("leadSuccess");
+ err.hidden=true;err.textContent="";
+ if(!form.reportValidity())return;
+ if(!$("leadEmail").value.trim() && !$("leadWhatsApp").value.trim()){
+  err.textContent=L("请填写邮箱或 WhatsApp，至少一项。","Please fill in an email or WhatsApp — at least one.");
+  err.hidden=false;
+  $("leadEmail").focus();return;
+ }
+ var wa=$("leadWhatsApp").value.trim();
+ if(wa && !validLeadWhatsApp(wa)){
+  err.textContent=L("WhatsApp 号码格式不正确：请输入 7–15 位数字，可带开头的 + 国家码及空格、连字符、括号。","Invalid WhatsApp number: enter 7–15 digits, optionally with a leading + country code, spaces, hyphens or brackets.");
+  err.hidden=false;$("leadWhatsApp").focus();return;
+ }
+ // 演示版：不向任何地址发送数据，只显示演示提示，不清空表单、不报错。
+ success.textContent=demoHintText();
+ success.hidden=false;
+ return;
+}
+function closeDetail(){
+ $("overlay").classList.remove("open");
+ document.body.style.overflow="";
+ if(focusBeforeDialog && typeof focusBeforeDialog.focus==="function")focusBeforeDialog.focus();
+}
+function resetAll(){
+ ["q","fTier","fSnorkel","fTrans","fTag","fMeal"].forEach(function(id){$(id).value=""});
+ $("fSort").value="rec";
+ render();
+}
+$("reset").addEventListener("click",resetAll);
+$("q").addEventListener("input",render);
+["fTier","fSnorkel","fTrans","fTag","fMeal","fSort"].forEach(function(id){
+ $(id).addEventListener("change",render);
+});
+document.querySelectorAll(".chip").forEach(function(c){
+ c.setAttribute("aria-pressed","false");
+ c.addEventListener("click",function(){
+  $("fTag").value=$("fTag").value===c.dataset.tag?"":c.dataset.tag;
+  // 快捷标签只能改标签，不能改交通方式（包括首次去的快捷标签）。
+  render();
+ });
+});
+$("overlay").addEventListener("click",function(e){if(e.target===$("overlay"))closeDetail()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape" && $("overlay").classList.contains("open"))closeDetail()});
+$("currencySelect").addEventListener("change",function(){displayCurrency=this.value==="USD" && rateReady()?"USD":"CNY";updateCurrencyNotes();render();});
+function setOptions(id,texts){
+ var sel=$(id);if(!sel)return;
+ for(var i=0;i<sel.options.length && i<texts.length;i++) sel.options[i].textContent=texts[i];
+}
+var CHIP_EMOJI={"浮潜优先":"🤿","第一次去":"✈️","亲子家庭":"👨‍👩‍👧","蜜月情侣":"💑","全包省心":"🍽️","大别墅带泳池":"🏊"};
+function applyLang(){
+ document.documentElement.lang=LANG==="en"?"en":"zh-CN";
+ $("langZh").classList.toggle("on",LANG==="zh");
+ $("langEn").classList.toggle("on",LANG==="en");
+ $("langZh").setAttribute("aria-pressed",String(LANG==="zh"));
+ $("langEn").setAttribute("aria-pressed",String(LANG==="en"));
+ $("heroH1").textContent=L("马尔代夫选岛","Maldives Island Finder");
+ $("heroP").textContent=L("36 个度假岛 · 按每晚 2 人价分 4 档 · 搜名字、筛预算 / 浮潜 / 交通 / 标签 / 餐型，点开看每个岛的优势、交通、饮食与真实评分。","36 resort islands in 4 price tiers (per night, 2 guests). Search by name and filter by budget, snorkelling, transfers, tags and meal plan — open any island for its highlights, transfers, dining and real ratings.");
+ $("metaText").textContent=L("资料统一参考日期：2026-11-06（非逐岛价格核实日期） · 评分来自 Booking.com / Google / TripAdvisor 等公开来源并注明出处","Data reference date: 2026-11-06 (not a per-island price-check date) · Ratings from public sources such as Booking.com / Google / TripAdvisor, credited on each island");
+ $("lblCurrency").textContent=L("显示币种","Currency");
+ $("lblTier").textContent=L("预算档次","Budget tier");
+ $("lblSnorkel").textContent=L("浮潜","Snorkelling");
+ $("lblTrans").textContent=L("交通方式","Transfers");
+ $("lblTag").textContent=L("标签","Tag");
+ $("lblMeal").textContent=L("餐型","Meal plan");
+ $("lblSort").textContent=L("排序","Sort");
+ setOptions("currencySelect",[L("CNY 人民币","CNY Chinese yuan"),L("USD 美元","USD US dollar")]);
+ setOptions("fTier",[L("全部档次","All tiers"),L("入门","Entry"),L("中档","Mid-range"),L("高端","Premium"),L("奢华","Luxury")]);
+ setOptions("fSnorkel",[L("不限","Any"),L("极好 · 下楼即礁","Excellent · steps to the reef"),L("好","Good"),L("一般 / 平均","Average"),L("弱 · 需坐船","Weak · boat needed")]);
+ setOptions("fTrans",[L("不限","Any"),L("快艇可达","Speedboat"),L("水飞","Seaplane"),L("国内航班可选","Domestic flight option"),L("全天候 · 不怕晚到","24h · late-arrival friendly")]);
+ var tagSel=$("fTag");
+ for(var i=0;i<tagSel.options.length;i++){
+  var v=tagSel.options[i].value;
+  tagSel.options[i].textContent=!v?L("不限","Any"):tagLabel(v);
+ }
+ setOptions("fMeal",[L("不限","Any"),L("含一价全包 AI","All-inclusive (AI) available"),L("仅全包","AI only"),L("餐型灵活可选","Flexible meal plans")]);
+ setOptions("fSort",[L("推荐（按档次）","Recommended (by tier)"),L("价格低 → 高","Price low → high"),L("价格高 → 低","Price high → low")]);
+ $("q").placeholder=L("搜岛名：试试 库拉玛蒂 / Kuramathi / 班多斯 / 蜜月 / 鲸鲨…","Search islands: try Kuramathi / Bandos / honeymoon / whale shark…");
+ $("q").setAttribute("aria-label",L("搜索岛屿","Search islands"));
+ document.querySelectorAll(".chip").forEach(function(c){
+  c.textContent=(CHIP_EMOJI[c.dataset.tag]||"")+" "+tagLabel(c.dataset.tag);
+ });
+ $("reset").textContent=L("清除全部筛选","Clear all filters");
+ $("emptyH").textContent=L("没有符合的岛，请放宽条件","No islands match — please loosen the filters");
+ $("emptyP").textContent=L("试试把浮潜改成“不限”，或换一个档次。36 个岛都在库里，放宽一项通常就能出来。","Try setting snorkelling to “Any”, or switch tier. All 36 islands are in the list — loosening one filter usually does it.");
+ $("emptyBtn").textContent=L("清除筛选，看全部 36 个岛","Clear filters — show all 36 islands");
+ $("secWeatherH").textContent=L("🌦️ 天气 · 什么时候去","🌦️ Weather · when to go");
+ $("secWeatherP").textContent=L("马代全年 27–31°C。旱季 11 月–次年 4 月最好，12–3 月最稳；雨季 5–10 月阵雨多、价格低。鲸鲨南阿里全年可见，蝠鲼多在 5–11 月（哈尼法鲁湾 6–11 月）。水飞仅白天飞（约 06:00–16:00），晚到航班要选快艇 / 游艇全天候的岛，或在马累过夜。此为马代通用规律，不针对单个岛编天气。","27–31°C year-round. The dry season (Nov–Apr) is best, Dec–Mar most reliable; the wet season (May–Oct) brings more showers and lower prices. Whale sharks are in South Ari year-round; mantas mostly May–Nov (Hanifaru Bay Jun–Nov). Seaplanes fly daytime only (~06:00–16:00) — late-arriving flights should pick a 24h speedboat/yacht island or overnight in Malé. These are Maldives-wide patterns, not per-island forecasts.");
+ $("secFeesH").textContent=L("💰 费用怎么算","💰 How costs add up");
+ $("secBookH").textContent=L("📋 预订流程","📋 How to book");
+ $("bk1").textContent=L("先用上面的筛选缩到 3–5 个候选岛","Use the filters above to shortlist 3–5 islands");
+ $("bk2").textContent=L("点开详情，对比浮潜、交通、餐型","Open the details and compare snorkelling, transfers and meal plans");
+ $("bk3").textContent=L("拿 2–3 家代理的书面报价比：含不含交通、税、餐型","Get written quotes from 2–3 agents: check transfers, taxes and meal plan inclusions");
+ $("bk4").textContent=L("确认房型、取消政策后再付款，留好确认函","Confirm room type and cancellation terms before paying — keep the confirmation letter");
+ $("klookMoreH").textContent=L("🎟️ 在 Klook 上订","🎟️ Book on Klook");
+ $("klookMoreP").textContent=L("下面两家不在上面 36 岛库里，另加一个热门出海活动，都可以直接在 Klook 上看价预订：","These two resorts aren't in the 36-island list above — plus one popular day trip. Check prices and book on Klook:");
+ $("klookLinkDhigali").textContent="Dhigali Maldives · "+L("在 Klook 上订 ↗","Book on Klook ↗");
+ $("klookLinkPlumeria").textContent="Plumeria Maldives · "+L("在 Klook 上订 ↗","Book on Klook ↗");
+ $("klookLinkStingray").textContent=L("Stingray 浮潜 & 海豚巡游","Stingray Snorkeling & Dolphin Cruise")+" · "+L("在 Klook 上订 ↗","Book on Klook ↗");
+ $("footerNote").textContent=L("说明：本页只收录度假岛，不含居民岛。餐厅名称与数量仅少数岛已核实，其余只写已核实的餐型，不编餐厅名。","Note: resort islands only — no local islands. Restaurant names and counts are verified for only a few islands; elsewhere only verified meal plans are shown, and restaurant names are never invented.");
+ $("footerExtra").textContent=L("；库雷杜仅淡季在入门档，旺季会超档；Soneva Fushi 的 9.7 分仅 3 条评价，样本极小，仅供参考。封面为插画，非实拍。","; Kuredu sits in the entry tier in low season only and exceeds it in high season; Soneva Fushi's 9.7 rests on just 3 reviews — a tiny sample, for reference only. The cover is an illustration, not a photo.");
+ applyAgencyConfig();
+ render();
+}
+$("langZh").addEventListener("click",function(){if(LANG!=="zh"){LANG="zh";applyLang();}});
+$("langEn").addEventListener("click",function(){if(LANG!=="en"){LANG="en";applyLang();}});
+applyAgencyConfig();
+render();
+</script>
+</body>
+</html>
